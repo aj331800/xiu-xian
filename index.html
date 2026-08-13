@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+
+<title>九霄问道 · 修仙模拟器</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+body{
+  margin:0;
+  background:#080b10;
+  color:#eee;
+  font-family:-apple-system,BlinkMacSystemFont,
+  "PingFang SC","Microsoft YaHei",sans-serif;
+}
+
+.app{
+  min-height:100vh;
+  max-width:760px;
+  margin:auto;
+  padding-bottom:90px;
+  background:
+    radial-gradient(circle at 50% 0,#26364b,#111722 38%,#080b10 80%);
+}
+
+.top{
+  padding:calc(env(safe-area-inset-top) + 18px) 18px 15px;
+  text-align:center;
+  background:#101722dd;
+  border-bottom:1px solid #ffffff18;
+  position:sticky;
+  top:0;
+  z-index:10;
+  backdrop-filter:blur(15px);
+}
+
+.title{
+  font-size:26px;
+  font-weight:800;
+  letter-spacing:6px;
+  color:#e5c873;
+}
+
+.subtitle{
+  margin-top:5px;
+  font-size:12px;
+  color:#9da8b8;
+}
+
+.card{
+  margin:15px;
+  padding:18px;
+  border-radius:20px;
+  border:1px solid #d9b96855;
+  background:linear-gradient(145deg,#192536,#0e141d);
+  box-shadow:0 12px 35px #0009;
+}
+
+.name{
+  font-size:21px;
+  font-weight:bold;
+}
+
+.realm{
+  margin-top:6px;
+  color:#e3c56f;
+}
+
+.expbar{
+  height:9px;
+  margin-top:14px;
+  background:#05070a;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.exp{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#7959ad,#e1bd63);
+  transition:.4s;
+}
+
+.exptext{
+  margin-top:5px;
+  color:#98a5b7;
+  font-size:12px;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-top:14px;
+}
+
+.stat{
+  padding:10px 5px;
+  text-align:center;
+  border-radius:12px;
+  background:#ffffff08;
+  color:#9da8b8;
+  font-size:12px;
+}
+
+.stat b{
+  display:block;
+  color:white;
+  font-size:16px;
+  margin-top:3px;
+}
+
+.section{
+  margin:12px 15px;
+  padding:16px;
+  border-radius:18px;
+  border:1px solid #ffffff13;
+  background:#111722d9;
+}
+
+.section h3{
+  margin:0 0 13px;
+  color:#e3c56f;
+  font-size:16px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+
+.action{
+  min-height:82px;
+  border:1px solid #d8b96a35;
+  border-radius:14px;
+  color:white;
+  background:linear-gradient(145deg,#202b3b,#121923);
+  font-size:15px;
+}
+
+.action:active{
+  transform:scale(.96);
+  background:#2b394c;
+}
+
+.icon{
+  display:block;
+  font-size:25px;
+  margin-bottom:6px;
+}
+
+.small{
+  font-size:11px;
+  color:#919daf;
+}
+
+.log{
+  height:180px;
+  overflow:auto;
+  padding:10px;
+  background:#070a0f;
+  border-radius:12px;
+  color:#b8c2d0;
+  font-size:12px;
+  line-height:1.8;
+}
+
+.log div{
+  border-bottom:1px solid #ffffff08;
+}
+
+.bottom{
+  position:fixed;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:min(760px,100%);
+  padding:8px 10px calc(env(safe-area-inset-bottom) + 8px);
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  background:#0d121ddd;
+  border-top:1px solid #ffffff15;
+  backdrop-filter:blur(15px);
+  z-index:20;
+}
+
+.nav{
+  border:0;
+  background:none;
+  color:#8792a3;
+  font-size:11px;
+}
+
+.nav span{
+  display:block;
+  font-size:21px;
+  margin-bottom:3px;
+}
+
+.nav.active{
+  color:#e3c56f;
+}
+
+.toast{
+  position:fixed;
+  top:90px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:10px 17px;
+  border-radius:20px;
+  background:#e3c56f;
+  color:#111;
+  font-size:12px;
+  opacity:0;
+  pointer-events:none;
+  transition:.25s;
+  z-index:99;
+}
+
+.toast.show{
+  opacity:1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header class="top">
+  <div class="title">九霄问道</div>
+  <div class="subtitle">单人 · 月令回合制 · 仙侠修行</div>
+</header>
+
+<div class="card">
+
+  <div class="name">道号：逍遥散人</div>
+
+  <div class="realm" id="realm">
+    炼气一层 · 初窥仙途
+  </div>
+
+  <div class="expbar">
+    <div class="exp" id="exp"></div>
+  </div>
+
+  <div class="exptext" id="exptext">
+    修为 0 / 100
+  </div>
+
+  <div class="stats">
+
+    <div class="stat">
+      寿元
+      <b id="life">100 年</b>
+    </div>
+
+    <div class="stat">
+      灵石
+      <b id="stone">100</b>
+    </div>
+
+    <div class="stat">
+      战力
+      <b id="power">10</b>
+    </div>
+
+  </div>
+
+</div>
+
+<section class="section">
+
+<h3>◆ 本月修行</h3>
+
+<div class="grid">
+
+<button class="action" onclick="cultivate()">
+<span class="icon">🧘</span>
+闭关修炼
+<div class="small">获得修为</div>
+</button>
+
+<button class="action" onclick="explore()">
+<span class="icon">🏔️</span>
+外出历练
+<div class="small">寻找机缘</div>
+</button>
+
+<button class="action" onclick="hunt()">
+<span class="icon">⚔️</span>
+斩妖除魔
+<div class="small">战斗夺宝</div>
+</button>
+
+<button class="action" onclick="pill()">
+<span class="icon">🧪</span>
+服用丹药
+<div class="small">灵石换修为</div>
+</button>
+
+</div>
+</section>
+
+<section class="section">
+
+<h3>◆ 修士状态</h3>
+
+<div class="small" style="font-size:13px;line-height:2">
+灵根：五行杂灵根<br>
+功法：基础吐纳术<br>
+法宝：暂无<br>
+门派：散修
+</div>
+
+</section>
+
+<section class="section">
+
+<h3>◆ 天机录</h3>
+
+<div class="log" id="log"></div>
+
+</section>
+
+</div>
+
+<nav class="bottom">
+
+<button class="nav active">
+<span>☯️</span>
+修行
+</button>
+
+<button class="nav" onclick="toast('洞府系统即将开放')">
+<span>🏯</span>
+洞府
+</button>
+
+<button class="nav" onclick="toast('宗门系统即将开放')">
+<span>⛩️</span>
+宗门
+</button>
+
+<button class="nav" onclick="save();toast('已保存')">
+<span>💾</span>
+存档
+</button>
+
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+const saveKey="jiuxiao_xiuxian_v1";
+
+let game=JSON.parse(
+  localStorage.getItem(saveKey)
+)||{
+  xp:0,
+  life:100,
+  stone:100,
+  power:10,
+  month:1,
+  realm:1
+};
+
+const realms=[
+"炼气",
+"筑基",
+"金丹",
+"元婴",
+"化神",
+"炼虚",
+"合体",
+"大乘",
+"渡劫"
+];
+
+function need(){
+
+  return 100+(game.realm-1)*120;
+
+}
+
+function render(){
+
+  let n=need();
+
+  let percent=
+    Math.min(100,game.xp/n*100);
+
+  document.getElementById("exp").style.width=
+    percent+"%";
+
+  document.getElementById("exptext").innerText=
+    "修为 "+game.xp+" / "+n;
+
+  let layer=
+    Math.floor(game.xp/n*9)+1;
+
+  if(layer>9) layer=9;
+
+  document.getElementById("realm").innerText=
+    realms[game.realm-1]+layer+"层 · 初窥仙途";
+
+  document.getElementById("life").innerText=
+    game.life+" 年";
+
+  document.getElementById("stone").innerText=
+    game.stone;
+
+  document.getElementById("power").innerText=
+    game.power;
+
+}
+
+function save(){
+
+  localStorage.setItem(
+    saveKey,
+    JSON.stringify(game)
+  );
+
+}
+
+function writeLog(text){
+
+  let box=document.getElementById("log");
+
+  let line=document.createElement("div");
+
+  line.innerText=
+    "第"+game.month+"月 · "+text;
+
+  box.prepend(line);
+
+  save();
+
+  render();
+
+}
+
+function gainXP(amount){
+
+  game.xp+=amount;
+
+  game.power+=Math.floor(amount/30);
+
+  let n=need();
+
+  if(game.xp>=n){
+
+    game.xp-=n;
+
+    if(game.realm<9){
+
+      game.realm++;
+
+      writeLog(
+        "天门震动！境界突破！"
+      );
+
+    }
+
+  }
+
+}
+
+function cultivate(){
+
+  let gain=
+    25+Math.floor(Math.random()*31);
+
+  game.life--;
+
+  game.month++;
+
+  gainXP(gain);
+
+  writeLog(
+    "闭关吐纳，获得 "+gain+" 点修为。"
+  );
+
+}
+
+function explore(){
+
+  game.month++;
+
+  let r=Math.random();
+
+  if(r<0.25){
+
+    let money=
+      40+Math.floor(Math.random()*80);
+
+    game.stone+=money;
+
+    writeLog(
+      "发现灵石矿脉，获得 "+
+      money+" 灵石。"
+    );
+
+  }else if(r<0.5){
+
+    gainXP(70);
+
+    writeLog(
+      "偶遇上古洞府，获得精纯灵气。"
+    );
+
+  }else{
+
+    writeLog(
+      "行走山河万里，暂未寻得机缘。"
+    );
+
+  }
+
+}
+
+function hunt(){
+
+  game.month++;
+
+  let enemy=
+    8+
+    game.realm*7+
+    Math.floor(Math.random()*15);
+
+  if(game.power>=enemy){
+
+    let reward=
+      30+game.realm*12;
+
+    game.stone+=reward;
+
+    gainXP(35);
+
+    writeLog(
+      "斩杀妖兽，获得 "+
+      reward+" 灵石。"
+    );
+
+  }else{
+
+    game.life-=2;
+
+    writeLog(
+      "妖兽过强，负伤退走。"
+    );
+
+  }
+
+}
+
+function pill(){
+
+  if(game.stone<30){
+
+    toast("灵石不足");
+
+    return;
+
+  }
+
+  game.stone-=30;
+
+  game.month++;
+
+  gainXP(65);
+
+  writeLog(
+    "服下聚气丹，药力化为修为。"
+  );
+
+}
+
+function toast(text){
+
+  let t=
+    document.getElementById("toast");
+
+  t.innerText=text;
+
+  t.classList.add("show");
+
+  setTimeout(
+    ()=>t.classList.remove("show"),
+    1600
+  );
+
+}
+
+render();
+
+writeLog(
+  "天机初开，欢迎踏入九霄仙途。"
+);
+
+</script>
+
+</body>
+</html>
