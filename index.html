@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport"
-content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-
-<title>九霄问道 · 修仙模拟器</title>
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#10131c">
+<title>仙途 · V18.0 完整斗法</title>
 
 <style>
 *{
@@ -13,220 +13,687 @@ content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
   -webkit-tap-highlight-color:transparent;
 }
 
-body{
+html,body{
   margin:0;
-  background:#080b10;
+  padding:0;
+  width:100%;
+  min-height:100%;
+  background:#090b12;
   color:#eee;
-  font-family:-apple-system,BlinkMacSystemFont,
-  "PingFang SC","Microsoft YaHei",sans-serif;
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+}
+
+body{
+  overflow-x:hidden;
+}
+
+button{
+  font:inherit;
 }
 
 .app{
+  width:100%;
+  max-width:520px;
   min-height:100vh;
-  max-width:760px;
   margin:auto;
-  padding-bottom:90px;
   background:
-    radial-gradient(circle at 50% 0,#26364b,#111722 38%,#080b10 80%);
+    radial-gradient(circle at 50% -10%,#34364c 0,#161925 35%,#090b12 72%);
+  position:relative;
+  padding-bottom:90px;
 }
+
+/* 顶部 */
 
 .top{
-  padding:calc(env(safe-area-inset-top) + 18px) 18px 15px;
-  text-align:center;
-  background:#101722dd;
-  border-bottom:1px solid #ffffff18;
   position:sticky;
   top:0;
-  z-index:10;
-  backdrop-filter:blur(15px);
+  z-index:20;
+  height:62px;
+  padding:
+    calc(env(safe-area-inset-top) + 7px)
+    14px 7px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:rgba(10,12,19,.88);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(255,255,255,.08);
 }
 
-.title{
-  font-size:26px;
-  font-weight:800;
-  letter-spacing:6px;
-  color:#e5c873;
-}
-
-.subtitle{
-  margin-top:5px;
-  font-size:12px;
-  color:#9da8b8;
-}
-
-.card{
-  margin:15px;
-  padding:18px;
-  border-radius:20px;
-  border:1px solid #d9b96855;
-  background:linear-gradient(145deg,#192536,#0e141d);
-  box-shadow:0 12px 35px #0009;
-}
-
-.name{
-  font-size:21px;
-  font-weight:bold;
+.logo{
+  font-weight:900;
+  font-size:20px;
+  letter-spacing:2px;
 }
 
 .realm{
-  margin-top:6px;
-  color:#e3c56f;
-}
-
-.expbar{
-  height:9px;
-  margin-top:14px;
-  background:#05070a;
-  border-radius:20px;
-  overflow:hidden;
-}
-
-.exp{
-  height:100%;
-  width:0%;
-  background:linear-gradient(90deg,#7959ad,#e1bd63);
-  transition:.4s;
-}
-
-.exptext{
-  margin-top:5px;
-  color:#98a5b7;
   font-size:12px;
+  color:#d7b76c;
+  margin-top:2px;
 }
+
+.topBtns{
+  display:flex;
+  gap:7px;
+}
+
+.iconBtn{
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.12);
+  background:#191d29;
+  color:#eee;
+}
+
+/* 页面 */
+
+.page{
+  display:none;
+  padding:14px;
+}
+
+.page.active{
+  display:block;
+}
+
+/* 卡片 */
+
+.card{
+  background:
+    linear-gradient(145deg,
+      rgba(35,39,54,.95),
+      rgba(16,19,29,.95));
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:18px;
+  padding:15px;
+  margin-bottom:12px;
+  box-shadow:0 12px 35px rgba(0,0,0,.25);
+}
+
+.cardTitle{
+  font-weight:800;
+  font-size:16px;
+  margin-bottom:12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.gold{
+  color:#e4c474;
+}
+
+.green{
+  color:#6fe09a;
+}
+
+.red{
+  color:#ff7373;
+}
+
+.blue{
+  color:#72baff;
+}
+
+.purple{
+  color:#c69cff;
+}
+
+/* 玩家 */
+
+.playerHead{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+
+.avatar{
+  width:62px;
+  height:62px;
+  border-radius:18px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:34px;
+  background:
+    radial-gradient(circle,#806c45,#302719);
+  border:1px solid #8d7138;
+}
+
+.name{
+  font-size:20px;
+  font-weight:900;
+}
+
+.small{
+  font-size:12px;
+  color:#9298a7;
+}
+
+.bar{
+  height:9px;
+  background:#090b10;
+  border-radius:99px;
+  overflow:hidden;
+  margin-top:7px;
+}
+
+.bar i{
+  display:block;
+  height:100%;
+  width:50%;
+  transition:.35s;
+}
+
+.hp i{
+  background:linear-gradient(90deg,#e64d58,#ff9277);
+}
+
+.mp i{
+  background:linear-gradient(90deg,#3d85ef,#74c8ff);
+}
+
+.qi i{
+  background:linear-gradient(90deg,#9c55dc,#df9dff);
+}
+
+.barText{
+  display:flex;
+  justify-content:space-between;
+  font-size:11px;
+  margin-top:3px;
+  color:#9ba1af;
+}
+
+/* 属性 */
 
 .stats{
   display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-  margin-top:14px;
+  grid-template-columns:repeat(4,1fr);
+  gap:7px;
+  margin-top:13px;
 }
 
 .stat{
-  padding:10px 5px;
-  text-align:center;
+  background:#11141e;
   border-radius:12px;
-  background:#ffffff08;
-  color:#9da8b8;
-  font-size:12px;
+  padding:9px 5px;
+  text-align:center;
 }
 
 .stat b{
   display:block;
-  color:white;
-  font-size:16px;
-  margin-top:3px;
-}
-
-.section{
-  margin:12px 15px;
-  padding:16px;
-  border-radius:18px;
-  border:1px solid #ffffff13;
-  background:#111722d9;
-}
-
-.section h3{
-  margin:0 0 13px;
-  color:#e3c56f;
-  font-size:16px;
-}
-
-.grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:10px;
-}
-
-.action{
-  min-height:82px;
-  border:1px solid #d8b96a35;
-  border-radius:14px;
-  color:white;
-  background:linear-gradient(145deg,#202b3b,#121923);
   font-size:15px;
 }
 
-.action:active{
-  transform:scale(.96);
-  background:#2b394c;
-}
-
-.icon{
+.stat span{
   display:block;
-  font-size:25px;
-  margin-bottom:6px;
+  font-size:10px;
+  color:#858b99;
+  margin-top:3px;
 }
 
-.small{
+/* 按钮 */
+
+.btn{
+  border:0;
+  border-radius:13px;
+  padding:12px 14px;
+  color:white;
+  font-weight:800;
+  background:linear-gradient(145deg,#3a4054,#242938);
+  border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 5px 14px rgba(0,0,0,.2);
+  cursor:pointer;
+}
+
+.btn:active{
+  transform:scale(.96);
+}
+
+.btn.goldBtn{
+  background:linear-gradient(145deg,#a27a31,#6f4e1d);
+}
+
+.btn.redBtn{
+  background:linear-gradient(145deg,#a63e46,#65272e);
+}
+
+.btn.blueBtn{
+  background:linear-gradient(145deg,#376da8,#24456b);
+}
+
+.btn.greenBtn{
+  background:linear-gradient(145deg,#387d5c,#24533d);
+}
+
+.btn:disabled{
+  opacity:.4;
+}
+
+/* 首页 */
+
+.realmBox{
+  text-align:center;
+  padding:20px 5px;
+}
+
+.realmBig{
+  font-size:28px;
+  font-weight:900;
+  color:#e5c67a;
+  text-shadow:0 0 18px rgba(228,196,116,.3);
+}
+
+.realmSub{
+  color:#939aaa;
+  margin-top:5px;
+}
+
+.actionGrid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+}
+
+.action{
+  min-height:94px;
+  text-align:left;
+  position:relative;
+  overflow:hidden;
+}
+
+.action .emoji{
+  font-size:30px;
+}
+
+.action b{
+  display:block;
+  margin-top:6px;
+}
+
+.action span{
   font-size:11px;
-  color:#919daf;
+  color:#8e94a3;
+}
+
+/* 斗法 */
+
+.battle{
+  padding:0 10px;
+}
+
+.battleArena{
+  min-height:430px;
+  border-radius:22px;
+  padding:15px;
+  background:
+    radial-gradient(circle at 50% 45%,rgba(104,76,35,.22),transparent 35%),
+    linear-gradient(180deg,#171b29,#090b11);
+  border:1px solid rgba(228,196,116,.16);
+  position:relative;
+  overflow:hidden;
+}
+
+.arenaTop{
+  text-align:center;
+  color:#c9a95f;
+  font-size:12px;
+  letter-spacing:3px;
+}
+
+.fighter{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:20px;
+}
+
+.fighter.reverse{
+  flex-direction:row-reverse;
+}
+
+.fighterInfo{
+  width:46%;
+}
+
+.fighterName{
+  font-weight:900;
+  font-size:17px;
+}
+
+.fighterIcon{
+  width:76px;
+  height:76px;
+  border-radius:50%;
+  background:
+    radial-gradient(circle,#423b57,#141722);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:42px;
+  border:1px solid rgba(255,255,255,.12);
+}
+
+.vs{
+  position:absolute;
+  top:49%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:22px;
+  font-weight:900;
+  color:#b99851;
+}
+
+.statusRow{
+  display:flex;
+  gap:4px;
+  flex-wrap:wrap;
+  margin-top:6px;
+}
+
+.status{
+  padding:3px 6px;
+  border-radius:6px;
+  background:#292d3b;
+  font-size:10px;
+}
+
+.battleLog{
+  height:110px;
+  overflow:auto;
+  margin-top:12px;
+  padding:9px;
+  border-radius:12px;
+  background:rgba(0,0,0,.3);
+  font-size:12px;
+  color:#bfc3ce;
 }
 
 .log{
-  height:180px;
-  overflow:auto;
-  padding:10px;
-  background:#070a0f;
-  border-radius:12px;
-  color:#b8c2d0;
+  margin-bottom:5px;
+}
+
+.log.damage{
+  color:#ff8787;
+}
+
+.log.good{
+  color:#79dda0;
+}
+
+.log.skill{
+  color:#d2adff;
+}
+
+/* 技能 */
+
+.skillGrid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:8px;
+}
+
+.skill{
+  text-align:left;
+  min-height:90px;
+  position:relative;
+}
+
+.skillIcon{
+  font-size:24px;
+}
+
+.skillName{
+  font-weight:900;
+  margin-top:4px;
+}
+
+.skillDesc{
+  font-size:10px;
+  color:#8e94a3;
+  margin-top:3px;
+}
+
+.cost{
+  position:absolute;
+  right:9px;
+  top:9px;
+  font-size:10px;
+  color:#75baff;
+}
+
+/* 战斗按钮 */
+
+.battleBtns{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:7px;
+  margin-top:9px;
+}
+
+.battleBtns .btn{
+  padding:12px 5px;
   font-size:12px;
-  line-height:1.8;
 }
 
-.log div{
-  border-bottom:1px solid #ffffff08;
-}
+/* 底部导航 */
 
-.bottom{
+.nav{
   position:fixed;
+  z-index:30;
   bottom:0;
   left:50%;
   transform:translateX(-50%);
-  width:min(760px,100%);
-  padding:8px 10px calc(env(safe-area-inset-bottom) + 8px);
+  width:100%;
+  max-width:520px;
+  padding:
+    7px 8px
+    calc(env(safe-area-inset-bottom) + 7px);
+  background:rgba(10,12,18,.94);
+  backdrop-filter:blur(20px);
+  border-top:1px solid rgba(255,255,255,.08);
   display:grid;
-  grid-template-columns:repeat(4,1fr);
-  background:#0d121ddd;
-  border-top:1px solid #ffffff15;
-  backdrop-filter:blur(15px);
-  z-index:20;
+  grid-template-columns:repeat(5,1fr);
 }
 
-.nav{
-  border:0;
+.nav button{
   background:none;
-  color:#8792a3;
-  font-size:11px;
+  border:0;
+  color:#747a88;
+  padding:5px 0;
 }
 
-.nav span{
+.nav button.active{
+  color:#e1bf70;
+}
+
+.navIcon{
+  font-size:20px;
   display:block;
-  font-size:21px;
-  margin-bottom:3px;
 }
 
-.nav.active{
-  color:#e3c56f;
+.navText{
+  font-size:10px;
+  display:block;
+  margin-top:2px;
 }
+
+/* 地图 */
+
+.mapGrid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+
+.mapItem{
+  min-height:105px;
+  padding:12px 7px;
+  text-align:center;
+  background:#171b27;
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:14px;
+}
+
+.mapItem .emoji{
+  font-size:31px;
+}
+
+.mapItem b{
+  display:block;
+  margin-top:6px;
+}
+
+.mapItem small{
+  color:#777e8d;
+}
+
+/* 任务 */
+
+.quest{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 0;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.quest:last-child{
+  border-bottom:0;
+}
+
+.questIcon{
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#252a39;
+}
+
+.questMain{
+  flex:1;
+}
+
+.questMain b{
+  font-size:13px;
+}
+
+.questMain small{
+  display:block;
+  color:#858b9b;
+  margin-top:4px;
+}
+
+/* 弹窗 */
+
+.modal{
+  position:fixed;
+  z-index:100;
+  inset:0;
+  background:rgba(0,0,0,.7);
+  backdrop-filter:blur(5px);
+  display:none;
+  align-items:flex-end;
+  justify-content:center;
+}
+
+.modal.show{
+  display:flex;
+}
+
+.modalBox{
+  width:100%;
+  max-width:520px;
+  max-height:82vh;
+  overflow:auto;
+  background:#171a25;
+  border-radius:24px 24px 0 0;
+  padding:20px 15px calc(env(safe-area-inset-bottom) + 20px);
+  border-top:1px solid rgba(255,255,255,.1);
+}
+
+.modalTitle{
+  font-size:19px;
+  font-weight:900;
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:15px;
+}
+
+/* Toast */
 
 .toast{
   position:fixed;
-  top:90px;
+  z-index:200;
   left:50%;
-  transform:translateX(-50%);
-  padding:10px 17px;
-  border-radius:20px;
-  background:#e3c56f;
-  color:#111;
-  font-size:12px;
+  top:70px;
+  transform:translateX(-50%) translateY(-20px);
+  background:#252a39;
+  border:1px solid rgba(255,255,255,.1);
+  padding:10px 15px;
+  border-radius:12px;
   opacity:0;
   pointer-events:none;
   transition:.25s;
-  z-index:99;
+  font-size:13px;
 }
 
 .toast.show{
   opacity:1;
+  transform:translateX(-50%) translateY(0);
+}
+
+/* 战斗动画 */
+
+.hit{
+  animation:hit .28s;
+}
+
+@keyframes hit{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-8px)}
+  75%{transform:translateX(8px)}
+}
+
+.float{
+  position:absolute;
+  font-size:24px;
+  font-weight:900;
+  color:#ff7575;
+  animation:float 1s forwards;
+  pointer-events:none;
+}
+
+@keyframes float{
+  0%{opacity:1;transform:translateY(0) scale(1)}
+  100%{opacity:0;transform:translateY(-70px) scale(1.3)}
+}
+
+@media(min-width:700px){
+  body{
+    padding:20px 0;
+  }
+
+  .app{
+    min-height:calc(100vh - 40px);
+    border-radius:25px;
+    overflow:hidden;
+  }
+
+  .nav{
+    bottom:20px;
+    border-radius:18px;
+    width:520px;
+  }
 }
 </style>
 </head>
@@ -235,338 +702,2208 @@ body{
 
 <div class="app">
 
+<!-- 顶栏 -->
 <header class="top">
-  <div class="title">九霄问道</div>
-  <div class="subtitle">单人 · 月令回合制 · 仙侠修行</div>
+  <div>
+    <div class="logo">⚔️ 仙途</div>
+    <div class="realm" id="topRealm">炼气一层</div>
+  </div>
+
+  <div class="topBtns">
+    <button class="iconBtn" onclick="openModal('settings')">⚙️</button>
+    <button class="iconBtn" onclick="saveGame()">💾</button>
+  </div>
 </header>
 
-<div class="card">
+<!-- ================= 首页 ================= -->
 
-  <div class="name">道号：逍遥散人</div>
+<section class="page active" id="home">
 
-  <div class="realm" id="realm">
-    炼气一层 · 初窥仙途
-  </div>
+  <div class="card">
+    <div class="playerHead">
+      <div class="avatar">🧙</div>
 
-  <div class="expbar">
-    <div class="exp" id="exp"></div>
-  </div>
+      <div style="flex:1">
+        <div class="name" id="playerName">无名散修</div>
+        <div class="small" id="playerRealm">炼气一层</div>
 
-  <div class="exptext" id="exptext">
-    修为 0 / 100
-  </div>
+        <div class="bar hp">
+          <i id="homeHp"></i>
+        </div>
+        <div class="barText">
+          <span>气血</span>
+          <span id="homeHpText">100 / 100</span>
+        </div>
 
-  <div class="stats">
-
-    <div class="stat">
-      寿元
-      <b id="life">100 年</b>
+        <div class="bar mp">
+          <i id="homeMp"></i>
+        </div>
+        <div class="barText">
+          <span>灵力</span>
+          <span id="homeMpText">100 / 100</span>
+        </div>
+      </div>
     </div>
 
-    <div class="stat">
-      灵石
-      <b id="stone">100</b>
+    <div class="stats">
+      <div class="stat">
+        <b id="atk">10</b>
+        <span>攻击</span>
+      </div>
+      <div class="stat">
+        <b id="def">8</b>
+        <span>防御</span>
+      </div>
+      <div class="stat">
+        <b id="crit">5%</b>
+        <span>暴击</span>
+      </div>
+      <div class="stat">
+        <b id="dodge">5%</b>
+        <span>闪避</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card realmBox">
+    <div class="small">当前境界</div>
+    <div class="realmBig" id="realmBig">炼气一层</div>
+    <div class="realmSub">
+      修为 <span id="expText">0 / 100</span>
     </div>
 
-    <div class="stat">
-      战力
-      <b id="power">10</b>
+    <div class="bar qi">
+      <i id="expBar"></i>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="cardTitle">
+      <span>🌌 修行</span>
+      <span class="gold" id="spiritStone">100 灵石</span>
+    </div>
+
+    <div class="actionGrid">
+
+      <button class="btn action" onclick="cultivate()">
+        <div class="emoji">🧘</div>
+        <b>闭关修炼</b>
+        <span>获得修为与灵力</span>
+      </button>
+
+      <button class="btn action" onclick="startBattle()">
+        <div class="emoji">⚔️</div>
+        <b>进入斗法</b>
+        <span>挑战修士获取奖励</span>
+      </button>
+
+      <button class="btn action" onclick="explore()">
+        <div class="emoji">🏔️</div>
+        <b>探索秘境</b>
+        <span>随机事件与宝物</span>
+      </button>
+
+      <button class="btn action" onclick="openShop()">
+        <div class="emoji">🏮</div>
+        <b>坊市</b>
+        <span>购买丹药与装备</span>
+      </button>
+
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="cardTitle">
+      <span>📜 今日修行</span>
+      <span class="small" id="dailyText">0 / 3</span>
+    </div>
+
+    <div class="quest">
+      <div class="questIcon">⚔️</div>
+      <div class="questMain">
+        <b>完成斗法</b>
+        <small>奖励：30 灵石 + 修为</small>
+      </div>
+      <button class="btn" onclick="startBattle()">挑战</button>
+    </div>
+
+    <div class="quest">
+      <div class="questIcon">🧘</div>
+      <div class="questMain">
+        <b>闭关修炼</b>
+        <small>奖励：修为</small>
+      </div>
+      <button class="btn" onclick="cultivate()">修炼</button>
     </div>
 
   </div>
 
-</div>
-
-<section class="section">
-
-<h3>◆ 本月修行</h3>
-
-<div class="grid">
-
-<button class="action" onclick="cultivate()">
-<span class="icon">🧘</span>
-闭关修炼
-<div class="small">获得修为</div>
-</button>
-
-<button class="action" onclick="explore()">
-<span class="icon">🏔️</span>
-外出历练
-<div class="small">寻找机缘</div>
-</button>
-
-<button class="action" onclick="hunt()">
-<span class="icon">⚔️</span>
-斩妖除魔
-<div class="small">战斗夺宝</div>
-</button>
-
-<button class="action" onclick="pill()">
-<span class="icon">🧪</span>
-服用丹药
-<div class="small">灵石换修为</div>
-</button>
-
-</div>
 </section>
 
-<section class="section">
+<!-- ================= 斗法 ================= -->
 
-<h3>◆ 修士状态</h3>
+<section class="page" id="battlePage">
 
-<div class="small" style="font-size:13px;line-height:2">
-灵根：五行杂灵根<br>
-功法：基础吐纳术<br>
-法宝：暂无<br>
-门派：散修
-</div>
+  <div class="battle">
+
+    <div class="card">
+      <div class="cardTitle">
+        <span>⚔️ 万仙斗法台</span>
+        <span class="gold" id="battleTurn">准备</span>
+      </div>
+
+      <div class="battleArena">
+
+        <div class="arenaTop">天道斗法 · 生死一瞬</div>
+
+        <!-- 敌人 -->
+        <div class="fighter reverse">
+
+          <div class="fighterIcon" id="enemyIcon">👹</div>
+
+          <div class="fighterInfo">
+            <div class="fighterName" id="enemyName">妖修</div>
+            <div class="small" id="enemyRealm">炼气二层</div>
+
+            <div class="bar hp">
+              <i id="enemyHpBar"></i>
+            </div>
+
+            <div class="barText">
+              <span>气血</span>
+              <span id="enemyHpText">100 / 100</span>
+            </div>
+
+            <div class="statusRow" id="enemyStatus"></div>
+          </div>
+
+        </div>
+
+        <div class="vs">VS</div>
+
+        <!-- 玩家 -->
+        <div class="fighter">
+
+          <div class="fighterIcon">🧙</div>
+
+          <div class="fighterInfo">
+            <div class="fighterName">无名散修</div>
+
+            <div class="bar hp">
+              <i id="battleHpBar"></i>
+            </div>
+
+            <div class="barText">
+              <span>气血</span>
+              <span id="battleHpText">100 / 100</span>
+            </div>
+
+            <div class="bar mp">
+              <i id="battleMpBar"></i>
+            </div>
+
+            <div class="barText">
+              <span>灵力</span>
+              <span id="battleMpText">100 / 100</span>
+            </div>
+
+            <div class="statusRow" id="playerStatus"></div>
+          </div>
+
+        </div>
+
+        <div class="battleLog" id="battleLog">
+          <div class="log skill">斗法即将开始……</div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="card">
+
+      <div class="cardTitle">
+        <span>🔥 斗法招式</span>
+        <span class="small">点击技能发动</span>
+      </div>
+
+      <div class="skillGrid">
+
+        <button class="btn skill" id="skillAttack"
+                onclick="useSkill('attack')">
+          <span class="skillIcon">⚔️</span>
+          <div class="skillName">普通攻击</div>
+          <div class="skillDesc">稳定造成物理伤害</div>
+          <span class="cost">0 灵力</span>
+        </button>
+
+        <button class="btn skill"
+                onclick="useSkill('sword')">
+          <span class="skillIcon">🗡️</span>
+          <div class="skillName">流云剑诀</div>
+          <div class="skillDesc">高额伤害，有概率暴击</div>
+          <span class="cost">15 灵力</span>
+        </button>
+
+        <button class="btn skill"
+                onclick="useSkill('fire')">
+          <span class="skillIcon">🔥</span>
+          <div class="skillName">赤炎术</div>
+          <div class="skillDesc">造成火焰伤害并灼烧</div>
+          <span class="cost">20 灵力</span>
+        </button>
+
+        <button class="btn skill"
+                onclick="useSkill('shield')">
+          <span class="skillIcon">🛡️</span>
+          <div class="skillName">金光护体</div>
+          <div class="skillDesc">获得护盾并恢复少量灵力</div>
+          <span class="cost">18 灵力</span>
+        </button>
+
+        <button class="btn skill"
+                onclick="useSkill('heal')">
+          <span class="skillIcon">💚</span>
+          <div class="skillName">回春诀</div>
+          <div class="skillDesc">恢复大量气血</div>
+          <span class="cost">25 灵力</span>
+        </button>
+
+        <button class="btn skill"
+                onclick="useSkill('ultimate')">
+          <span class="skillIcon">☯️</span>
+          <div class="skillName">天罡神剑</div>
+          <div class="skillDesc">强力绝技，消耗真元</div>
+          <span class="cost">1 真元</span>
+        </button>
+
+      </div>
+
+      <div class="battleBtns">
+        <button class="btn goldBtn" onclick="useSkill('escape')">
+          🏃 撤退
+        </button>
+
+        <button class="btn blueBtn" onclick="defend()">
+          🛡️ 防御
+        </button>
+
+        <button class="btn greenBtn" onclick="battleMeditate()">
+          🧘 调息
+        </button>
+      </div>
+
+    </div>
+
+  </div>
 
 </section>
 
-<section class="section">
+<!-- ================= 地图 ================= -->
 
-<h3>◆ 天机录</h3>
+<section class="page" id="mapPage">
 
-<div class="log" id="log"></div>
+  <div class="card">
+    <div class="cardTitle">
+      <span>🗺️ 九州修仙界</span>
+      <span class="gold">危险度：★★★</span>
+    </div>
+
+    <div class="mapGrid">
+
+      <button class="mapItem" onclick="startBattle('青云宗')">
+        <div class="emoji">🏯</div>
+        <b>青云宗</b>
+        <small>正道宗门</small>
+      </button>
+
+      <button class="mapItem" onclick="startBattle('血魔宗')">
+        <div class="emoji">🩸</div>
+        <b>血魔宗</b>
+        <small>魔道势力</small>
+      </button>
+
+      <button class="mapItem" onclick="explore('万妖岭')">
+        <div class="emoji">🐉</div>
+        <b>万妖岭</b>
+        <small>妖兽横行</small>
+      </button>
+
+      <button class="mapItem" onclick="explore('幽冥谷')">
+        <div class="emoji">💀</div>
+        <b>幽冥谷</b>
+        <small>阴气森森</small>
+      </button>
+
+      <button class="mapItem" onclick="explore('天机阁')">
+        <div class="emoji">📜</div>
+        <b>天机阁</b>
+        <small>情报交易</small>
+      </button>
+
+      <button class="mapItem" onclick="explore('昆仑秘境')">
+        <div class="emoji">🏔️</div>
+        <b>昆仑秘境</b>
+        <small>机缘之地</small>
+      </button>
+
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="cardTitle">🌌 世界事件</div>
+
+    <div class="quest">
+      <div class="questIcon">☄️</div>
+      <div class="questMain">
+        <b>天降异象</b>
+        <small>附近似乎有宝物出世</small>
+      </div>
+      <button class="btn goldBtn" onclick="explore()">前往</button>
+    </div>
+
+    <div class="quest">
+      <div class="questIcon">⚔️</div>
+      <div class="questMain">
+        <b>宗门擂台</b>
+        <small>击败其他修士获得排名</small>
+      </div>
+      <button class="btn redBtn" onclick="startBattle()">参加</button>
+    </div>
+  </div>
 
 </section>
 
-</div>
+<!-- ================= 任务 ================= -->
 
-<nav class="bottom">
+<section class="page" id="questPage">
 
-<button class="nav active">
-<span>☯️</span>
-修行
-</button>
+  <div class="card">
 
-<button class="nav" onclick="toast('洞府系统即将开放')">
-<span>🏯</span>
-洞府
-</button>
+    <div class="cardTitle">
+      <span>📜 修仙任务</span>
+      <span class="gold">今日</span>
+    </div>
 
-<button class="nav" onclick="toast('宗门系统即将开放')">
-<span>⛩️</span>
-宗门
-</button>
+    <div class="quest">
+      <div class="questIcon">⚔️</div>
+      <div class="questMain">
+        <b>斗法先锋</b>
+        <small>完成 3 次斗法</small>
+      </div>
+      <span id="qBattle">0/3</span>
+    </div>
 
-<button class="nav" onclick="save();toast('已保存')">
-<span>💾</span>
-存档
-</button>
+    <div class="quest">
+      <div class="questIcon">🧘</div>
+      <div class="questMain">
+        <b>勤修苦练</b>
+        <small>闭关修炼 3 次</small>
+      </div>
+      <span id="qCultivate">0/3</span>
+    </div>
+
+    <div class="quest">
+      <div class="questIcon">🏔️</div>
+      <div class="questMain">
+        <b>探索九州</b>
+        <small>完成 2 次秘境探索</small>
+      </div>
+      <span id="qExplore">0/2</span>
+    </div>
+
+  </div>
+
+  <div class="card">
+    <div class="cardTitle">🏆 成就</div>
+
+    <div class="quest">
+      <div class="questIcon">🌟</div>
+      <div class="questMain">
+        <b>初入仙途</b>
+        <small>达到炼气三层</small>
+      </div>
+    </div>
+
+    <div class="quest">
+      <div class="questIcon">⚔️</div>
+      <div class="questMain">
+        <b>百战修士</b>
+        <small>累计获胜 10 场斗法</small>
+      </div>
+    </div>
+
+    <div class="quest">
+      <div class="questIcon">👑</div>
+      <div class="questMain">
+        <b>一方强者</b>
+        <small>达到筑基境</small>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ================= 背包 ================= -->
+
+<section class="page" id="bagPage">
+
+  <div class="card">
+
+    <div class="cardTitle">
+      <span>🎒 储物袋</span>
+      <span class="small" id="bagCount">0 件</span>
+    </div>
+
+    <div id="inventory"></div>
+
+  </div>
+
+  <div class="card">
+
+    <div class="cardTitle">⚔️ 装备</div>
+
+    <div class="quest">
+      <div class="questIcon">🗡️</div>
+      <div class="questMain">
+        <b id="weaponName">普通铁剑</b>
+        <small id="weaponDesc">攻击 +3</small>
+      </div>
+      <span class="gold">武器</span>
+    </div>
+
+    <div class="quest">
+      <div class="questIcon">🥋</div>
+      <div class="questMain">
+        <b id="armorName">粗布道袍</b>
+        <small id="armorDesc">防御 +2</small>
+      </div>
+      <span class="blue">防具</span>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- 底部导航 -->
+
+<nav class="nav">
+
+  <button class="active" onclick="showPage('home',this)">
+    <span class="navIcon">🏠</span>
+    <span class="navText">洞府</span>
+  </button>
+
+  <button onclick="showPage('mapPage',this)">
+    <span class="navIcon">🗺️</span>
+    <span class="navText">九州</span>
+  </button>
+
+  <button onclick="showPage('battlePage',this)">
+    <span class="navIcon">⚔️</span>
+    <span class="navText">斗法</span>
+  </button>
+
+  <button onclick="showPage('questPage',this)">
+    <span class="navIcon">📜</span>
+    <span class="navText">任务</span>
+  </button>
+
+  <button onclick="showPage('bagPage',this)">
+    <span class="navIcon">🎒</span>
+    <span class="navText">储物</span>
+  </button>
 
 </nav>
+
+</div>
+
+<!-- 弹窗 -->
+
+<div class="modal" id="modal">
+  <div class="modalBox" id="modalBox"></div>
+</div>
 
 <div class="toast" id="toast"></div>
 
 <script>
 
-const saveKey="jiuxiao_xiuxian_v1";
+/* =========================================================
+   ⚔️ 仙途 V18.0
+   完整斗法核心
+========================================================= */
 
-let game=JSON.parse(
-  localStorage.getItem(saveKey)
-)||{
-  xp:0,
-  life:100,
-  stone:100,
-  power:10,
-  month:1,
-  realm:1
+const SAVE_KEY = "xiantu_v18_save";
+
+/* ================= 玩家数据 ================= */
+
+let player = {
+
+  name:"无名散修",
+
+  realm:0,
+
+  exp:0,
+
+  level:1,
+
+  hp:120,
+
+  maxHp:120,
+
+  mp:100,
+
+  maxMp:100,
+
+  qi:100,
+
+  maxQi:100,
+
+  attack:16,
+
+  defense:10,
+
+  crit:0.08,
+
+  dodge:0.06,
+
+  spiritStone:100,
+
+  yuan:2,
+
+  shield:0,
+
+  weapon:0,
+
+  armor:0,
+
+  battleWins:0,
+
+  battleCount:0,
+
+  cultivateCount:0,
+
+  exploreCount:0,
+
+  daily:0,
+
+  inventory:{
+    "凝气丹":3,
+    "回灵丹":2
+  }
+
 };
 
-const realms=[
-"炼气",
-"筑基",
-"金丹",
-"元婴",
-"化神",
-"炼虚",
-"合体",
-"大乘",
-"渡劫"
+/* ================= 境界 ================= */
+
+const realms = [
+
+  {
+    name:"炼气一层",
+    need:100,
+    hp:120,
+    mp:100,
+    atk:16,
+    def:10
+  },
+
+  {
+    name:"炼气二层",
+    need:160,
+    hp:140,
+    mp:115,
+    atk:20,
+    def:12
+  },
+
+  {
+    name:"炼气三层",
+    need:240,
+    hp:165,
+    mp:135,
+    atk:25,
+    def:15
+  },
+
+  {
+    name:"炼气四层",
+    need:340,
+    hp:195,
+    mp:160,
+    atk:31,
+    def:18
+  },
+
+  {
+    name:"炼气五层",
+    need:460,
+    hp:230,
+    mp:190,
+    atk:38,
+    def:22
+  },
+
+  {
+    name:"炼气六层",
+    need:600,
+    hp:270,
+    mp:225,
+    atk:46,
+    def:26
+  },
+
+  {
+    name:"炼气七层",
+    need:760,
+    hp:315,
+    mp:265,
+    atk:55,
+    def:31
+  },
+
+  {
+    name:"炼气八层",
+    need:950,
+    hp:365,
+    mp:310,
+    atk:65,
+    def:36
+  },
+
+  {
+    name:"炼气九层",
+    need:1200,
+    hp:420,
+    mp:360,
+    atk:76,
+    def:42
+  },
+
+  {
+    name:"炼气大圆满",
+    need:1500,
+    hp:480,
+    mp:420,
+    atk:90,
+    def:48
+  },
+
+  {
+    name:"筑基初期",
+    need:2000,
+    hp:600,
+    mp:520,
+    atk:115,
+    def:60
+  },
+
+  {
+    name:"筑基中期",
+    need:2800,
+    hp:740,
+    mp:650,
+    atk:145,
+    def:75
+  },
+
+  {
+    name:"筑基后期",
+    need:3800,
+    hp:900,
+    mp:800,
+    atk:180,
+    def:92
+  },
+
+  {
+    name:"筑基大圆满",
+    need:5000,
+    hp:1100,
+    mp:1000,
+    atk:220,
+    def:110
+  }
+
 ];
 
-function need(){
+/* ================= 敌人 ================= */
 
-  return 100+(game.realm-1)*120;
+const enemyTemplates = [
+
+  {
+    name:"青云弟子",
+    icon:"🧑‍🎓",
+    base:0
+  },
+
+  {
+    name:"赤炎魔修",
+    icon:"👹",
+    base:1
+  },
+
+  {
+    name:"玄冰仙子",
+    icon:"🧝‍♀️",
+    base:2
+  },
+
+  {
+    name:"血刀客",
+    icon:"🥷",
+    base:3
+  },
+
+  {
+    name:"黑山妖修",
+    icon:"👺",
+    base:4
+  },
+
+  {
+    name:"幽冥鬼将",
+    icon:"💀",
+    base:5
+  },
+
+  {
+    name:"紫府天骄",
+    icon:"🧙‍♂️",
+    base:7
+  }
+
+];
+
+let battle = null;
+
+/* ================= 初始化 ================= */
+
+function loadGame(){
+
+  try{
+
+    const save =
+      localStorage.getItem(SAVE_KEY);
+
+    if(save){
+
+      const data =
+        JSON.parse(save);
+
+      player =
+        Object.assign(player,data);
+
+      player.inventory =
+        Object.assign(
+          {
+            "凝气丹":0,
+            "回灵丹":0
+          },
+          data.inventory || {}
+        );
+
+    }
+
+  }catch(e){
+
+    console.log(e);
+
+  }
+
+  refresh();
 
 }
 
-function render(){
-
-  let n=need();
-
-  let percent=
-    Math.min(100,game.xp/n*100);
-
-  document.getElementById("exp").style.width=
-    percent+"%";
-
-  document.getElementById("exptext").innerText=
-    "修为 "+game.xp+" / "+n;
-
-  let layer=
-    Math.floor(game.xp/n*9)+1;
-
-  if(layer>9) layer=9;
-
-  document.getElementById("realm").innerText=
-    realms[game.realm-1]+layer+"层 · 初窥仙途";
-
-  document.getElementById("life").innerText=
-    game.life+" 年";
-
-  document.getElementById("stone").innerText=
-    game.stone;
-
-  document.getElementById("power").innerText=
-    game.power;
-
-}
-
-function save(){
+function saveGame(){
 
   localStorage.setItem(
-    saveKey,
-    JSON.stringify(game)
+    SAVE_KEY,
+    JSON.stringify(player)
+  );
+
+  toast("💾 修行进度已保存");
+
+}
+
+/* ================= 页面 ================= */
+
+function showPage(id,btn){
+
+  document
+    .querySelectorAll(".page")
+    .forEach(p=>p.classList.remove("active"));
+
+  document
+    .getElementById(id)
+    .classList.add("active");
+
+  document
+    .querySelectorAll(".nav button")
+    .forEach(b=>b.classList.remove("active"));
+
+  if(btn) btn.classList.add("active");
+
+  window.scrollTo(0,0);
+
+  refresh();
+
+}
+
+/* ================= 刷新 ================= */
+
+function refresh(){
+
+  const r =
+    realms[Math.min(player.realm,realms.length-1)];
+
+  player.maxHp = r.hp;
+  player.maxMp = r.mp;
+
+  if(player.hp > player.maxHp)
+    player.hp = player.maxHp;
+
+  if(player.mp > player.maxMp)
+    player.mp = player.maxMp;
+
+  player.attack =
+    r.atk + player.weapon * 6;
+
+  player.defense =
+    r.def + player.armor * 5;
+
+  document.getElementById("playerName").textContent =
+    player.name;
+
+  document.getElementById("playerRealm").textContent =
+    r.name;
+
+  document.getElementById("topRealm").textContent =
+    r.name;
+
+  document.getElementById("realmBig").textContent =
+    r.name;
+
+  document.getElementById("expText").textContent =
+    player.exp + " / " + r.need;
+
+  document.getElementById("atk").textContent =
+    player.attack;
+
+  document.getElementById("def").textContent =
+    player.defense;
+
+  document.getElementById("crit").textContent =
+    Math.round(player.crit*100) + "%";
+
+  document.getElementById("dodge").textContent =
+    Math.round(player.dodge*100) + "%";
+
+  document.getElementById("spiritStone").textContent =
+    player.spiritStone + " 灵石";
+
+  setBar(
+    "homeHp",
+    player.hp,
+    player.maxHp
+  );
+
+  setBar(
+    "homeMp",
+    player.mp,
+    player.maxMp
+  );
+
+  document.getElementById("homeHpText").textContent =
+    `${Math.floor(player.hp)} / ${player.maxHp}`;
+
+  document.getElementById("homeMpText").textContent =
+    `${Math.floor(player.mp)} / ${player.maxMp}`;
+
+  setBar(
+    "expBar",
+    player.exp,
+    r.need
+  );
+
+  document.getElementById("dailyText").textContent =
+    Math.min(player.daily,3) + " / 3";
+
+  document.getElementById("qBattle").textContent =
+    Math.min(player.battleCount,3) + "/3";
+
+  document.getElementById("qCultivate").textContent =
+    Math.min(player.cultivateCount,3) + "/3";
+
+  document.getElementById("qExplore").textContent =
+    Math.min(player.exploreCount,2) + "/2";
+
+  updateInventory();
+
+  if(battle){
+    refreshBattle();
+  }
+
+}
+
+function setBar(id,value,max){
+
+  const el =
+    document.getElementById(id);
+
+  if(!el) return;
+
+  el.style.width =
+    Math.max(0,Math.min(100,value/max*100)) + "%";
+
+}
+
+/* ================= 修炼 ================= */
+
+function cultivate(){
+
+  const gain =
+    25 +
+    Math.floor(Math.random()*31) +
+    player.realm*5;
+
+  player.exp += gain;
+
+  player.mp =
+    Math.min(
+      player.maxMp,
+      player.mp + 20
+    );
+
+  player.qi =
+    Math.min(
+      player.maxQi,
+      player.qi + 15
+    );
+
+  player.cultivateCount++;
+  player.daily++;
+
+  checkRealm();
+
+  toast(
+    "🧘 闭关成功，获得 " +
+    gain +
+    " 点修为"
+  );
+
+  saveSilent();
+  refresh();
+
+}
+
+/* ================= 境界突破 ================= */
+
+function checkRealm(){
+
+  while(
+    player.realm < realms.length-1 &&
+    player.exp >= realms[player.realm].need
+  ){
+
+    player.exp -= realms[player.realm].need;
+
+    player.realm++;
+
+    const r =
+      realms[player.realm];
+
+    player.maxHp =
+      r.hp;
+
+    player.maxMp =
+      r.mp;
+
+    player.hp =
+      r.hp;
+
+    player.mp =
+      r.mp;
+
+    player.yuan++;
+
+    toast(
+      "✨ 突破成功！" +
+      r.name
+    );
+
+  }
+
+}
+
+/* ================= 探索 ================= */
+
+function explore(place){
+
+  player.exploreCount++;
+
+  const roll =
+    Math.random();
+
+  if(roll < .22){
+
+    const stones =
+      20 + Math.floor(Math.random()*60);
+
+    player.spiritStone += stones;
+
+    toast(
+      "💰 发现灵石矿脉 +" +
+      stones
+    );
+
+  }else if(roll < .42){
+
+    player.inventory["凝气丹"] =
+      (player.inventory["凝气丹"]||0)+1;
+
+    toast("💊 获得凝气丹");
+
+  }else if(roll < .58){
+
+    player.inventory["回灵丹"] =
+      (player.inventory["回灵丹"]||0)+1;
+
+    toast("🔵 获得回灵丹");
+
+  }else if(roll < .76){
+
+    const exp =
+      35 + Math.floor(Math.random()*80);
+
+    player.exp += exp;
+
+    checkRealm();
+
+    toast(
+      "📜 获得机缘，修为 +" +
+      exp
+    );
+
+  }else{
+
+    toast("⚠️ 遭遇妖兽！");
+
+    startBattle();
+
+    return;
+
+  }
+
+  saveSilent();
+  refresh();
+
+}
+
+/* ================= 开始斗法 ================= */
+
+function startBattle(place){
+
+  const template =
+    enemyTemplates[
+      Math.floor(
+        Math.random()*enemyTemplates.length
+      )
+    ];
+
+  const level =
+    Math.max(
+      0,
+      Math.min(
+        realms.length-1,
+        player.realm +
+        Math.floor(Math.random()*3)-1 +
+        template.base/4
+      )
+    );
+
+  const r =
+    realms[Math.floor(level)];
+
+  const difficulty =
+    .88 + Math.random()*.35;
+
+  const enemy = {
+
+    name:template.name,
+
+    icon:template.icon,
+
+    realm:r.name,
+
+    maxHp:Math.floor(r.hp*difficulty),
+
+    hp:Math.floor(r.hp*difficulty),
+
+    maxMp:Math.floor(r.mp*difficulty),
+
+    mp:Math.floor(r.mp*difficulty),
+
+    attack:Math.floor(r.atk*difficulty),
+
+    defense:Math.floor(r.def*difficulty),
+
+    crit:.06 + Math.random()*.08,
+
+    dodge:.04 + Math.random()*.07,
+
+    burn:0,
+
+    stun:0,
+
+    shield:0
+
+  };
+
+  battle = {
+
+    enemy:enemy,
+
+    turn:1,
+
+    playerDefending:false,
+
+    over:false,
+
+    playerBurn:0,
+
+    playerStun:0,
+
+    playerShield:0
+
+  };
+
+  showPage(
+    "battlePage",
+    document.querySelectorAll(".nav button")[2]
+  );
+
+  logBattle(
+    "⚔️ " +
+    enemy.name +
+    " 出现在斗法台！",
+    "skill"
+  );
+
+  logBattle(
+    "境界：" +
+    enemy.realm,
+    ""
+  );
+
+  refreshBattle();
+
+}
+
+/* ================= 战斗刷新 ================= */
+
+function refreshBattle(){
+
+  if(!battle) return;
+
+  const e =
+    battle.enemy;
+
+  document.getElementById("enemyName").textContent =
+    e.name;
+
+  document.getElementById("enemyIcon").textContent =
+    e.icon;
+
+  document.getElementById("enemyRealm").textContent =
+    e.realm;
+
+  document.getElementById("enemyHpText").textContent =
+    `${Math.max(0,Math.floor(e.hp))} / ${e.maxHp}`;
+
+  setBar(
+    "enemyHpBar",
+    e.hp,
+    e.maxHp
+  );
+
+  document.getElementById("battleHpText").textContent =
+    `${Math.max(0,Math.floor(player.hp))} / ${player.maxHp}`;
+
+  document.getElementById("battleMpText").textContent =
+    `${Math.max(0,Math.floor(player.mp))} / ${player.maxMp}`;
+
+  setBar(
+    "battleHpBar",
+    player.hp,
+    player.maxHp
+  );
+
+  setBar(
+    "battleMpBar",
+    player.mp,
+    player.maxMp
+  );
+
+  document.getElementById("battleTurn").textContent =
+    "第 " + battle.turn + " 回合";
+
+  let es = "";
+
+  if(e.burn > 0)
+    es += `<span class="status">🔥 灼烧 ${e.burn}</span>`;
+
+  if(e.stun > 0)
+    es += `<span class="status">💫 眩晕</span>`;
+
+  if(e.shield > 0)
+    es += `<span class="status">🛡️ 护盾 ${e.shield}</span>`;
+
+  document.getElementById("enemyStatus").innerHTML =
+    es;
+
+  let ps = "";
+
+  if(battle.playerShield > 0)
+    ps +=
+      `<span class="status">🛡️ 护盾 ${battle.playerShield}</span>`;
+
+  if(battle.playerBurn > 0)
+    ps +=
+      `<span class="status">🔥 灼烧 ${battle.playerBurn}</span>`;
+
+  document.getElementById("playerStatus").innerHTML =
+    ps;
+
+}
+
+/* ================= 伤害 ================= */
+
+function calculateDamage(attacker,defender,multiplier){
+
+  let damage =
+    attacker.attack *
+    multiplier;
+
+  damage -=
+    defender.defense *
+    .45;
+
+  damage =
+    Math.max(
+      1,
+      Math.floor(
+        damage *
+        (.88 + Math.random()*.24)
+      )
+    );
+
+  let critical = false;
+
+  if(Math.random() < attacker.crit){
+
+    damage =
+      Math.floor(damage*1.8);
+
+    critical = true;
+
+  }
+
+  return {
+    damage,
+    critical
+  };
+
+}
+
+/* ================= 伤害到目标 ================= */
+
+function dealEnemyDamage(amount){
+
+  const e =
+    battle.enemy;
+
+  if(e.shield > 0){
+
+    const blocked =
+      Math.min(
+        e.shield,
+        amount
+      );
+
+    e.shield -= blocked;
+    amount -= blocked;
+
+    logBattle(
+      "🛡️ 敌方护盾吸收 " +
+      blocked +
+      " 点伤害"
+    );
+
+  }
+
+  if(amount > 0){
+
+    e.hp -= amount;
+
+  }
+
+  floatingDamage(
+    amount,
+    false
   );
 
 }
 
-function writeLog(text){
+/* ================= 玩家受到伤害 ================= */
 
-  let box=document.getElementById("log");
+function dealPlayerDamage(amount){
 
-  let line=document.createElement("div");
+  if(battle.playerDefending){
 
-  line.innerText=
-    "第"+game.month+"月 · "+text;
+    amount =
+      Math.floor(amount*.45);
 
-  box.prepend(line);
+    logBattle(
+      "🛡️ 防御姿态减免伤害"
+    );
 
-  save();
+  }
 
-  render();
+  if(battle.playerShield > 0){
+
+    const blocked =
+      Math.min(
+        battle.playerShield,
+        amount
+      );
+
+    battle.playerShield -= blocked;
+
+    amount -= blocked;
+
+    logBattle(
+      "🛡️ 护盾吸收 " +
+      blocked +
+      " 点伤害"
+    );
+
+  }
+
+  if(amount > 0){
+
+    player.hp -= amount;
+
+  }
+
+  floatingDamage(
+    amount,
+    true
+  );
 
 }
 
-function gainXP(amount){
+/* ================= 技能 ================= */
 
-  game.xp+=amount;
+function useSkill(type){
 
-  game.power+=Math.floor(amount/30);
+  if(!battle || battle.over){
 
-  let n=need();
+    toast("当前没有斗法");
 
-  if(game.xp>=n){
+    return;
 
-    game.xp-=n;
+  }
 
-    if(game.realm<9){
+  if(battle.playerStun > 0){
 
-      game.realm++;
+    logBattle(
+      "💫 你处于眩晕状态，无法行动",
+      "damage"
+    );
 
-      writeLog(
-        "天门震动！境界突破！"
+    battle.playerStun--;
+
+    enemyTurn();
+
+    return;
+
+  }
+
+  const cost = {
+
+    attack:0,
+    sword:15,
+    fire:20,
+    shield:18,
+    heal:25,
+    ultimate:0,
+    escape:0
+
+  }[type];
+
+  if(type==="ultimate"){
+
+    if(player.yuan <= 0){
+
+      toast("真元不足");
+
+      return;
+
+    }
+
+  }else if(player.mp < cost){
+
+    toast("灵力不足");
+
+    return;
+
+  }
+
+  if(type==="escape"){
+
+    if(Math.random()<.65){
+
+      logBattle(
+        "🏃 你成功脱离斗法！",
+        "good"
       );
+
+      battle.over=true;
+
+      battle=null;
+
+      setTimeout(()=>{
+        showPage(
+          "home",
+          document.querySelector(".nav button")
+        );
+      },500);
+
+      return;
+
+    }else{
+
+      logBattle(
+        "❌ 撤退失败！"
+      );
+
+      enemyTurn();
+
+      return;
 
     }
 
   }
 
+  if(type!=="ultimate")
+    player.mp -= cost;
+
+  if(type==="attack"){
+
+    const d =
+      calculateDamage(
+        {
+          attack:player.attack,
+          defense:player.defense,
+          crit:player.crit
+        },
+        battle.enemy,
+        1
+      );
+
+    dealEnemyDamage(d.damage);
+
+    logBattle(
+      `⚔️ 普通攻击造成 ${d.damage} 伤害` +
+      (d.critical?" · 暴击！":""),
+      d.critical?"damage":""
+    );
+
+  }
+
+  if(type==="sword"){
+
+    const d =
+      calculateDamage(
+        {
+          attack:player.attack,
+          defense:player.defense,
+          crit:player.crit+.08
+        },
+        battle.enemy,
+        1.65
+      );
+
+    dealEnemyDamage(d.damage);
+
+    logBattle(
+      `🗡️ 流云剑诀造成 ${d.damage} 伤害` +
+      (d.critical?" · 剑意暴击！":""),
+      "skill"
+    );
+
+  }
+
+  if(type==="fire"){
+
+    const d =
+      calculateDamage(
+        {
+          attack:player.attack,
+          defense:player.defense,
+          crit:player.crit
+        },
+        battle.enemy,
+        1.35
+      );
+
+    dealEnemyDamage(d.damage);
+
+    battle.enemy.burn =
+      Math.max(
+        battle.enemy.burn,
+        3
+      );
+
+    logBattle(
+      `🔥 赤炎术造成 ${d.damage} 伤害，附加灼烧`,
+      "skill"
+    );
+
+  }
+
+  if(type==="shield"){
+
+    battle.playerShield +=
+      Math.floor(
+        35 + player.defense*1.4
+      );
+
+    player.mp =
+      Math.min(
+        player.maxMp,
+        player.mp+8
+      );
+
+    logBattle(
+      "🛡️ 金光护体：获得护盾",
+      "good"
+    );
+
+  }
+
+  if(type==="heal"){
+
+    const amount =
+      Math.floor(
+        45 + player.maxHp*.16
+      );
+
+    player.hp =
+      Math.min(
+        player.maxHp,
+        player.hp+amount
+      );
+
+    logBattle(
+      "💚 回春诀恢复 " +
+      amount +
+      " 点气血",
+      "good"
+    );
+
+  }
+
+  if(type==="ultimate"){
+
+    player.yuan--;
+
+    const d =
+      calculateDamage(
+        {
+          attack:player.attack*1.35,
+          defense:player.defense,
+          crit:player.crit+.18
+        },
+        battle.enemy,
+        2.25
+      );
+
+    dealEnemyDamage(d.damage);
+
+    logBattle(
+      `☯️ 天罡神剑轰出 ${d.damage} 点伤害！`,
+      "skill"
+    );
+
+  }
+
+  checkBattleEnd();
+
+  if(!battle || battle.over)
+    return;
+
+  enemyTurn();
+
 }
 
-function cultivate(){
+/* ================= 防御 ================= */
 
-  let gain=
-    25+Math.floor(Math.random()*31);
+function defend(){
 
-  game.life--;
+  if(!battle || battle.over)
+    return;
 
-  game.month++;
+  battle.playerDefending=true;
 
-  gainXP(gain);
+  player.mp =
+    Math.min(
+      player.maxMp,
+      player.mp+8
+    );
 
-  writeLog(
-    "闭关吐纳，获得 "+gain+" 点修为。"
+  logBattle(
+    "🛡️ 你进入防御姿态，恢复少量灵力",
+    "good"
   );
 
+  enemyTurn();
+
 }
 
-function explore(){
+/* ================= 调息 ================= */
 
-  game.month++;
+function battleMeditate(){
 
-  let r=Math.random();
+  if(!battle || battle.over)
+    return;
 
-  if(r<0.25){
-
-    let money=
-      40+Math.floor(Math.random()*80);
-
-    game.stone+=money;
-
-    writeLog(
-      "发现灵石矿脉，获得 "+
-      money+" 灵石。"
+  const heal =
+    Math.floor(
+      player.maxMp*.18
     );
 
-  }else if(r<0.5){
+  player.mp =
+    Math.min(
+      player.maxMp,
+      player.mp+heal
+    );
 
-    gainXP(70);
+  player.hp =
+    Math.min(
+      player.maxHp,
+      player.hp+Math.floor(player.maxHp*.05)
+    );
 
-    writeLog(
-      "偶遇上古洞府，获得精纯灵气。"
+  logBattle(
+    "🧘 调息：恢复灵力与少量气血",
+    "good"
+  );
+
+  enemyTurn();
+
+}
+
+/* ================= 敌人 AI ================= */
+
+function enemyTurn(){
+
+  if(!battle || battle.over)
+    return;
+
+  const e =
+    battle.enemy;
+
+  if(e.burn > 0){
+
+    const burn =
+      Math.floor(
+        8 + player.realm*2
+      );
+
+    e.hp -= burn;
+
+    e.burn--;
+
+    logBattle(
+      "🔥 灼烧造成 " +
+      burn +
+      " 点伤害",
+      "damage"
+    );
+
+    checkBattleEnd();
+
+    if(!battle || battle.over)
+      return;
+
+  }
+
+  if(e.stun > 0){
+
+    logBattle(
+      "💫 敌人被眩晕，无法行动",
+      "good"
+    );
+
+    e.stun--;
+
+    nextTurn();
+
+    return;
+
+  }
+
+  const roll =
+    Math.random();
+
+  /* AI：低血量回血 */
+
+  if(
+    e.hp/e.maxHp < .3 &&
+    e.mp >= 20 &&
+    roll < .28
+  ){
+
+    const heal =
+      Math.floor(
+        e.maxHp*.18
+      );
+
+    e.hp =
+      Math.min(
+        e.maxHp,
+        e.hp+heal
+      );
+
+    e.mp -= 20;
+
+    logBattle(
+      "💚 " +
+      e.name +
+      " 使用恢复术，恢复 " +
+      heal +
+      " 点气血",
+      "good"
+    );
+
+    nextTurn();
+
+    return;
+
+  }
+
+  /* AI：护盾 */
+
+  if(
+    e.hp/e.maxHp < .55 &&
+    roll < .18
+  ){
+
+    e.shield +=
+      Math.floor(
+        e.defense*2.2 + 20
+      );
+
+    logBattle(
+      "🛡️ " +
+      e.name +
+      " 开启护体真元"
+    );
+
+    nextTurn();
+
+    return;
+
+  }
+
+  /* AI：强力技能 */
+
+  let multiplier = 1;
+
+  if(
+    e.mp >= 20 &&
+    roll < .42
+  ){
+
+    multiplier =
+      1.45;
+
+    e.mp -= 20;
+
+    logBattle(
+      "🔥 " +
+      e.name +
+      " 发动强力术法！",
+      "skill"
     );
 
   }else{
 
-    writeLog(
-      "行走山河万里，暂未寻得机缘。"
+    logBattle(
+      "⚔️ " +
+      e.name +
+      " 发起攻击"
     );
 
   }
 
-}
+  /* 闪避 */
 
-function hunt(){
+  if(Math.random() < player.dodge){
 
-  game.month++;
-
-  let enemy=
-    8+
-    game.realm*7+
-    Math.floor(Math.random()*15);
-
-  if(game.power>=enemy){
-
-    let reward=
-      30+game.realm*12;
-
-    game.stone+=reward;
-
-    gainXP(35);
-
-    writeLog(
-      "斩杀妖兽，获得 "+
-      reward+" 灵石。"
+    logBattle(
+      "💨 你闪避了攻击！",
+      "good"
     );
 
-  }else{
+    nextTurn();
 
-    game.life-=2;
+    return;
 
-    writeLog(
-      "妖兽过强，负伤退走。"
+  }
+
+  const d =
+    calculateDamage(
+      {
+        attack:e.attack,
+        defense:e.defense,
+        crit:e.crit
+      },
+      {
+        defense:player.defense
+      },
+      multiplier
+    );
+
+  dealPlayerDamage(d.damage);
+
+  logBattle(
+    `敌方造成 ${d.damage} 点伤害` +
+    (d.critical?" · 暴击！":""),
+    "damage"
+  );
+
+  /* 敌人特殊眩晕 */
+
+  if(
+    Math.random()<.08 &&
+    player.hp>0
+  ){
+
+    battle.playerStun=1;
+
+    logBattle(
+      "💫 你被震晕了！"
     );
 
   }
 
+  checkBattleEnd();
+
+  if(battle && !battle.over)
+    nextTurn();
+
 }
 
-function pill(){
+/* ================= 下一回合 ================= */
 
-  if(game.stone<30){
+function nextTurn(){
+
+  if(!battle)
+    return;
+
+  battle.turn++;
+
+  battle.playerDefending=false;
+
+  player.mp =
+    Math.min(
+      player.maxMp,
+      player.mp+4
+    );
+
+  refreshBattle();
+
+}
+
+/* ================= 战斗结束 ================= */
+
+function checkBattleEnd(){
+
+  if(!battle)
+    return;
+
+  if(battle.enemy.hp <= 0){
+
+    battle.enemy.hp=0;
+
+    winBattle();
+
+    return;
+
+  }
+
+  if(player.hp <= 0){
+
+    player.hp=0;
+
+    loseBattle();
+
+  }
+
+  refresh();
+
+}
+
+/* ================= 胜利 ================= */
+
+function winBattle(){
+
+  if(!battle || battle.over)
+    return;
+
+  battle.over=true;
+
+  const reward =
+    25 +
+    player.realm*12 +
+    Math.floor(Math.random()*35);
+
+  const exp =
+    30 +
+    player.realm*15 +
+    Math.floor(Math.random()*50);
+
+  player.spiritStone += reward;
+
+  player.exp += exp;
+
+  player.battleWins++;
+
+  player.battleCount++;
+
+  player.daily++;
+
+  player.hp =
+    Math.max(
+      1,
+      player.hp
+    );
+
+  checkRealm();
+
+  logBattle(
+    "🏆 胜利！获得 " +
+    reward +
+    " 灵石、" +
+    exp +
+    " 修为",
+    "good"
+  );
+
+  refresh();
+
+  saveSilent();
+
+  setTimeout(()=>{
+
+    toast(
+      "🏆 斗法胜利！ +" +
+      reward +
+      " 灵石"
+    );
+
+    battle=null;
+
+    showPage(
+      "home",
+      document.querySelector(".nav button")
+    );
+
+  },1000);
+
+}
+
+/* ================= 失败 ================= */
+
+function loseBattle(){
+
+  if(!battle || battle.over)
+    return;
+
+  battle.over=true;
+
+  const loss =
+    Math.min(
+      player.spiritStone,
+      Math.floor(player.spiritStone*.12)
+    );
+
+  player.spiritStone -= loss;
+
+  logBattle(
+    "💀 斗法失败，损失 " +
+    loss +
+    " 灵石",
+    "damage"
+  );
+
+  player.hp =
+    Math.floor(player.maxHp*.3);
+
+  player.mp =
+    Math.floor(player.maxMp*.5);
+
+  saveSilent();
+
+  setTimeout(()=>{
+
+    toast(
+      "💀 斗法失败"
+    );
+
+    battle=null;
+
+    showPage(
+      "home",
+      document.querySelector(".nav button")
+    );
+
+    refresh();
+
+  },1000);
+
+}
+
+/* ================= 战斗日志 ================= */
+
+function logBattle(text,type){
+
+  const box =
+    document.getElementById("battleLog");
+
+  if(!box)
+    return;
+
+  const div =
+    document.createElement("div");
+
+  div.className =
+    "log " + (type||"");
+
+  div.textContent =
+    text;
+
+  box.appendChild(div);
+
+  box.scrollTop =
+    box.scrollHeight;
+
+}
+
+/* ================= 飘字 ================= */
+
+function floatingDamage(value,playerSide){
+
+  const arena =
+    document.querySelector(".battleArena");
+
+  if(!arena)
+    return;
+
+  const el =
+    document.createElement("div");
+
+  el.className="float";
+
+  el.textContent =
+    "-" + Math.floor(value);
+
+  el.style.left =
+    (playerSide?20+Math.random()*25:55+Math.random()*25)+"%";
+
+  el.style.top =
+    (playerSide?65:27)+"%";
+
+  arena.appendChild(el);
+
+  setTimeout(()=>{
+    el.remove();
+  },1000);
+
+}
+
+/* ================= 商店 ================= */
+
+function openShop(){
+
+  openModalContent(`
+
+    <div class="modalTitle">
+      <span>🏮 万宝坊市</span>
+      <button class="iconBtn" onclick="closeModal()">✕</button>
+    </div>
+
+    <div class="card">
+
+      <div class="quest">
+        <div class="questIcon">💊</div>
+        <div class="questMain">
+          <b>凝气丹</b>
+          <small>恢复 35% 气血</small>
+        </div>
+        <button class="btn goldBtn"
+          onclick="buyItem('凝气丹',30)">
+          30灵石
+        </button>
+      </div>
+
+      <div class="quest">
+        <div class="questIcon">🔵</div>
+        <div class="questMain">
+          <b>回灵丹</b>
+          <small>恢复 45% 灵力</small>
+        </div>
+        <button class="btn goldBtn"
+          onclick="buyItem('回灵丹',35)">
+          35灵石
+        </button>
+      </div>
+
+      <div class="quest">
+        <div class="questIcon">🗡️</div>
+        <div class="questMain">
+          <b>青锋剑</b>
+          <small>攻击 +6</small>
+        </div>
+        <button class="btn goldBtn"
+          onclick="buyWeapon()">
+          120灵石
+        </button>
+      </div>
+
+      <div class="quest">
+        <div class="questIcon">🥋</div>
+        <div class="questMain">
+          <b>青云道袍</b>
+          <small>防御 +5</small>
+        </div>
+        <button class="btn goldBtn"
+          onclick="buyArmor()">
+          120灵石
+        </button>
+      </div>
+
+    </div>
+
+  `);
+
+}
+
+function buyItem(name,price){
+
+  if(player.spiritStone<price){
 
     toast("灵石不足");
 
@@ -574,39 +2911,369 @@ function pill(){
 
   }
 
-  game.stone-=30;
+  player.spiritStone-=price;
 
-  game.month++;
+  player.inventory[name] =
+    (player.inventory[name]||0)+1;
 
-  gainXP(65);
-
-  writeLog(
-    "服下聚气丹，药力化为修为。"
+  toast(
+    "购买 " + name + " ×1"
   );
 
+  saveSilent();
+
+  refresh();
+
 }
+
+function buyWeapon(){
+
+  if(player.weapon>=1){
+
+    toast("已经装备青锋剑");
+
+    return;
+
+  }
+
+  if(player.spiritStone<120){
+
+    toast("灵石不足");
+
+    return;
+
+  }
+
+  player.spiritStone-=120;
+
+  player.weapon=1;
+
+  toast("🗡️ 获得青锋剑");
+
+  saveSilent();
+  refresh();
+
+}
+
+function buyArmor(){
+
+  if(player.armor>=1){
+
+    toast("已经装备青云道袍");
+
+    return;
+
+  }
+
+  if(player.spiritStone<120){
+
+    toast("灵石不足");
+
+    return;
+
+  }
+
+  player.spiritStone-=120;
+
+  player.armor=1;
+
+  toast("🥋 获得青云道袍");
+
+  saveSilent();
+  refresh();
+
+}
+
+/* ================= 使用物品 ================= */
+
+function useItem(name){
+
+  if(
+    !player.inventory[name] ||
+    player.inventory[name]<=0
+  ){
+
+    toast("没有这个物品");
+
+    return;
+
+  }
+
+  if(name==="凝气丹"){
+
+    player.hp =
+      Math.min(
+        player.maxHp,
+        player.hp+
+        Math.floor(player.maxHp*.35)
+      );
+
+  }
+
+  if(name==="回灵丹"){
+
+    player.mp =
+      Math.min(
+        player.maxMp,
+        player.mp+
+        Math.floor(player.maxMp*.45)
+      );
+
+  }
+
+  player.inventory[name]--;
+
+  toast(
+    "使用 " + name
+  );
+
+  saveSilent();
+  refresh();
+
+}
+
+/* ================= 背包 ================= */
+
+function updateInventory(){
+
+  const box =
+    document.getElementById("inventory");
+
+  if(!box)
+    return;
+
+  let html="";
+
+  for(const name in player.inventory){
+
+    const count =
+      player.inventory[name];
+
+    if(count<=0)
+      continue;
+
+    const icon =
+      name==="凝气丹"?"💊":"🔵";
+
+    html += `
+
+      <div class="quest">
+
+        <div class="questIcon">
+          ${icon}
+        </div>
+
+        <div class="questMain">
+          <b>${name}</b>
+          <small>数量：${count}</small>
+        </div>
+
+        <button class="btn"
+          onclick="useItem('${name}')">
+          使用
+        </button>
+
+      </div>
+
+    `;
+
+  }
+
+  if(!html){
+
+    html =
+      `<div class="small">储物袋空空如也。</div>`;
+
+  }
+
+  box.innerHTML=html;
+
+  document.getElementById("bagCount").textContent =
+    Object.values(player.inventory)
+      .reduce((a,b)=>a+b,0) +
+    " 件";
+
+  document.getElementById("weaponName").textContent =
+    player.weapon ?
+    "青锋剑" :
+    "普通铁剑";
+
+  document.getElementById("weaponDesc").textContent =
+    player.weapon ?
+    "攻击 +6" :
+    "攻击 +3";
+
+  document.getElementById("armorName").textContent =
+    player.armor ?
+    "青云道袍" :
+    "粗布道袍";
+
+  document.getElementById("armorDesc").textContent =
+    player.armor ?
+    "防御 +5" :
+    "防御 +2";
+
+}
+
+/* ================= 设置 ================= */
+
+function openModal(type){
+
+  if(type==="settings"){
+
+    openModalContent(`
+
+      <div class="modalTitle">
+        <span>⚙️ 游戏设置</span>
+        <button class="iconBtn"
+          onclick="closeModal()">✕</button>
+      </div>
+
+      <div class="card">
+
+        <button class="btn"
+          style="width:100%;margin-bottom:8px"
+          onclick="renamePlayer()">
+          ✏️ 修改道号
+        </button>
+
+        <button class="btn"
+          style="width:100%;margin-bottom:8px"
+          onclick="saveGame()">
+          💾 保存游戏
+        </button>
+
+        <button class="btn redBtn"
+          style="width:100%"
+          onclick="resetGame()">
+          🗑️ 重置修仙人生
+        </button>
+
+      </div>
+
+      <div class="small">
+        仙途 V18.0 · 完整斗法版
+      </div>
+
+    `);
+
+  }
+
+}
+
+function renamePlayer(){
+
+  const name =
+    prompt(
+      "输入你的道号：",
+      player.name
+    );
+
+  if(name && name.trim()){
+
+    player.name =
+      name.trim().slice(0,10);
+
+    toast(
+      "道号已改为「" +
+      player.name +
+      "」"
+    );
+
+    saveSilent();
+    refresh();
+
+  }
+
+}
+
+function resetGame(){
+
+  if(
+    !confirm(
+      "确定要删除所有修仙进度吗？"
+    )
+  )
+    return;
+
+  localStorage.removeItem(SAVE_KEY);
+
+  location.reload();
+
+}
+
+/* ================= 弹窗 ================= */
+
+function openModalContent(html){
+
+  document.getElementById("modalBox").innerHTML =
+    html;
+
+  document.getElementById("modal").classList.add("show");
+
+}
+
+function closeModal(){
+
+  document.getElementById("modal").classList.remove("show");
+
+}
+
+document.getElementById("modal")
+  .addEventListener("click",e=>{
+
+    if(e.target.id==="modal")
+      closeModal();
+
+  });
+
+/* ================= Toast ================= */
+
+let toastTimer;
 
 function toast(text){
 
-  let t=
+  const el =
     document.getElementById("toast");
 
-  t.innerText=text;
+  el.textContent=text;
 
-  t.classList.add("show");
+  el.classList.add("show");
 
-  setTimeout(
-    ()=>t.classList.remove("show"),
-    1600
-  );
+  clearTimeout(toastTimer);
+
+  toastTimer =
+    setTimeout(()=>{
+      el.classList.remove("show");
+    },1800);
 
 }
 
-render();
+/* ================= 静默保存 ================= */
 
-writeLog(
-  "天机初开，欢迎踏入九霄仙途。"
+function saveSilent(){
+
+  try{
+
+    localStorage.setItem(
+      SAVE_KEY,
+      JSON.stringify(player)
+    );
+
+  }catch(e){}
+
+}
+
+/* ================= 自动保存 ================= */
+
+setInterval(
+  saveSilent,
+  10000
 );
+
+/* ================= 启动 ================= */
+
+loadGame();
 
 </script>
 
