@@ -1,0 +1,1186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ref修仙模拟器">
+<meta name="theme-color" content="#080b12">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Ref修仙模拟器 V8.1.3</title>
+<style>
+:root{
+ --ink:#efe7cf;--muted:#a99d82;--gold:#d8b66a;--gold2:#f0d58b;
+ --jade:#72c6a1;--cyan:#79c9d5;--red:#c96767;--violet:#8875c7;
+ --night:#080b12;--panel:#11151f;--panel2:#171b26;--line:#5b4a2d;
+ --shadow:0 16px 50px rgba(0,0,0,.48);
+}
+*{box-sizing:border-box}
+html{background:#070910}
+body{
+ margin:0;color:var(--ink);
+ font-family:"Noto Serif SC","Songti SC","STSong","PingFang SC",serif;
+ background:
+ radial-gradient(ellipse at 50% -10%,rgba(126,101,52,.22),transparent 42%),
+ radial-gradient(ellipse at 90% 40%,rgba(69,53,112,.14),transparent 38%),
+ linear-gradient(180deg,#0c1019,#070910 70%);
+ min-height:100vh;
+}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;
+ background-image:radial-gradient(#fff 0.6px,transparent .7px);background-size:37px 37px}
+button,input,select{font:inherit}
+button{color:var(--ink);background:linear-gradient(180deg,#29251c,#181710);border:1px solid #6b5832;border-radius:7px;padding:10px 14px;cursor:pointer;box-shadow:inset 0 1px #ffffff0c,0 3px 12px #0005}
+button:hover{filter:brightness(1.2);transform:translateY(-1px)}
+button.primary{background:linear-gradient(180deg,#6d5930,#342814);border-color:#b8934b}
+button.good{background:linear-gradient(180deg,#245243,#142d27);border-color:#467f6a}
+button.danger{background:linear-gradient(180deg,#5d2f34,#29171b);border-color:#91474f}
+.wrap{max-width:1160px;margin:auto;padding:16px 14px 28px;position:relative}
+.hero{text-align:center;padding:10px 0 20px;position:relative}
+.hero:after{content:"";display:block;width:180px;height:1px;margin:14px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.hero h1{margin:8px 0 4px;font-size:28px;letter-spacing:.18em;color:var(--gold2);text-shadow:0 2px 18px #b7893a55}
+.hero p{margin:0;color:var(--muted);letter-spacing:.12em}
+.card{
+ position:relative;background:linear-gradient(145deg,#171a22ee,#0d1119f2);
+ border:1px solid #4e412c;border-radius:10px;padding:16px;margin-bottom:13px;
+ box-shadow:var(--shadow),inset 0 1px #ffffff08;
+ overflow:hidden
+}
+.card:before{content:"";position:absolute;inset:5px;border:1px solid #b28a3d18;border-radius:7px;pointer-events:none}
+.card h2{font-size:17px;margin:0 0 13px;color:var(--gold2);letter-spacing:.08em}
+.grid{display:grid;grid-template-columns:1.18fr .82fr;gap:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stat{background:linear-gradient(180deg,#171c27,#0c1018);border:1px solid #3e382b;border-radius:7px;padding:10px}
+.stat b{display:block;font-size:17px;margin-top:4px;color:#f2e6c7}
+.small{font-size:12px;color:var(--muted)}
+.sep{height:1px;background:linear-gradient(90deg,transparent,#5c4a2b,transparent);margin:13px 0}
+.options{display:grid;gap:8px}
+.opt{text-align:left;width:100%;background:linear-gradient(90deg,#191b20,#11141a);border:1px solid #493d2b;padding:12px 13px}
+.opt strong{color:var(--gold2);letter-spacing:.03em}
+.log{max-height:470px;overflow:auto;padding-right:3px}
+.log::-webkit-scrollbar{width:5px}.log::-webkit-scrollbar-thumb{background:#55452c;border-radius:9px}
+.event{padding:10px 0;border-bottom:1px solid #332e26;line-height:1.75}
+.event:last-child{border:0}
+.tag{display:inline-block;padding:2px 7px;border:1px solid #5c4b31;border-radius:3px;background:#211d15;color:#d7bf86;font-size:11px;margin-right:5px}
+.dangerTxt{color:#df7a7a}.goodTxt{color:#78cfa4}.gold{color:var(--gold2)}
+.bar{height:6px;background:#070a10;border:1px solid #3a3020;border-radius:9px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#77552b,#e1bb62,#79c9a0)}
+.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.formgrid label{font-size:12px;color:var(--muted)}
+input,select{width:100%;margin-top:5px;background:#0b0e14;color:var(--ink);border:1px solid #51442f;border-radius:6px;padding:10px;outline:none}
+input:focus,select:focus{border-color:#b38d4b;box-shadow:0 0 0 2px #b38d4b22}
+.wide{grid-column:1/-1}.toolbar{display:flex;flex-wrap:wrap;gap:7px}.hidden{display:none}
+.choice{display:flex;gap:8px;align-items:flex-start}.choice input{width:auto;margin-top:3px}
+.footer{text-align:center;color:#635b4d;font-size:11px;padding:14px}
+.pill{padding:4px 8px;border:1px solid #55462e;border-radius:3px;font-size:11px;background:#17150f}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#status{background:linear-gradient(145deg,#1a1a20f2,#0d1118f5)}
+#status:after{content:"☯";position:absolute;right:17px;top:10px;color:#b88c42;opacity:.18;font-size:58px}
+@media(max-width:760px){
+ .grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}
+ .formgrid{grid-template-columns:1fr}.hero h1{font-size:22px;letter-spacing:.12em}
+ .wrap{padding:9px}.card{padding:13px}.toolbar button{flex:1}
+}
+
+/* iPhone / iOS 专用适配 */
+html,body{width:100%;min-width:0;overflow-x:hidden;-webkit-text-size-adjust:100%;overscroll-behavior-x:none}
+body{padding-bottom:env(safe-area-inset-bottom)}
+.wrap{width:100%;max-width:760px;margin:0 auto;padding:
+ calc(10px + env(safe-area-inset-top))
+ max(10px,env(safe-area-inset-right))
+ calc(22px + env(safe-area-inset-bottom))
+ max(10px,env(safe-area-inset-left))}
+.hero{padding:8px 4px 15px}
+.hero h1{font-size:21px;line-height:1.45;letter-spacing:.08em;word-break:keep-all}
+.hero p{font-size:12px;line-height:1.6}
+.card{margin-bottom:10px;padding:13px;border-radius:9px}
+.card h2{font-size:15px;line-height:1.5}
+.grid{display:block}
+.grid>.card{margin-bottom:10px}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.stat{min-width:0;padding:9px}
+.stat b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.small{font-size:11px;line-height:1.6}
+.formgrid{display:block}
+.formgrid label{display:block;margin-bottom:9px}
+input,select{font-size:16px;min-height:44px;padding:10px 11px}
+button{min-height:44px;padding:9px 12px;font-size:14px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.toolbar button{width:100%}
+.options{gap:7px}
+.opt{min-height:54px;padding:11px;font-size:13px;line-height:1.55}
+.two{grid-template-columns:1fr}
+.log{max-height:none;overflow:visible}
+.event{font-size:13px;line-height:1.8}
+.pill,.tag{font-size:10px}
+.sep{margin:10px 0}
+#status:after{font-size:44px;right:8px}
+.footer{font-size:10px;line-height:1.7}
+@media (min-width:600px){
+ .wrap{max-width:900px}
+ .grid{display:grid;grid-template-columns:1.1fr .9fr}
+ .formgrid{display:grid;grid-template-columns:1fr 1fr}
+ .toolbar{display:flex}
+}
+@media (max-width:380px){
+ .hero h1{font-size:18px}
+ .card{padding:11px}
+ .stat b{font-size:14px}
+ button{font-size:13px}
+ .opt{font-size:12px}
+}
+
+
+/* iPhone 游戏式底部导航 */
+#mobileNav{
+ position:fixed;z-index:999;left:0;right:0;bottom:0;
+ padding:7px max(8px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
+ background:rgba(9,11,17,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+ border-top:1px solid #5a4829;box-shadow:0 -8px 30px #0008;
+ display:grid;grid-template-columns:repeat(5,1fr);gap:4px
+}
+#mobileNav button{
+ min-height:52px;padding:5px 2px;border:0;background:transparent;box-shadow:none;
+ color:#918875;border-radius:8px;font-size:10px;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:2px
+}
+#mobileNav button span{font-size:20px;line-height:1}
+#mobileNav button.active{color:#e2c477;background:#292315}
+#mobileNav button:active{transform:scale(.96)}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.mobileSection{scroll-margin-top:10px}
+@media(min-width:700px){
+ #mobileNav{display:none} body{padding-bottom:0}
+}
+
+
+<style>
+/* V9.0 Mobile Xianxia HUD */
+.game-hud{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin-bottom:10px}
+.avatar-orb{width:58px;height:58px;border-radius:50%;border:1px solid #a98242;background:radial-gradient(circle,#554528 0,#1a1710 48%,#090b10 72%);display:grid;place-items:center;font-size:25px;box-shadow:0 0 24px #bd944233}
+.hud-main{display:flex;gap:10px;align-items:center}
+.hud-name{font-weight:700;color:#f0d58b;font-size:15px}
+.hud-realm{font-size:11px;color:#a99d82;margin-top:2px}
+.meter{margin-top:5px;height:5px;border-radius:10px;background:#07090d;border:1px solid #3e3425;overflow:hidden;width:min(62vw,360px)}
+.meter i{display:block;height:100%;width:62%;background:linear-gradient(90deg,#8e2e38,#d96b71)}
+.meter.qi i{width:47%;background:linear-gradient(90deg,#2e6759,#73c9a2)}
+.quick{display:flex;gap:5px;justify-content:flex-end}
+.quick button{min-height:38px;padding:5px 8px;font-size:11px}
+.immortal-banner{padding:12px;border:1px solid #65502e;border-radius:8px;background:linear-gradient(90deg,#15130f,#211c12,#15130f);text-align:center;color:#d7bd7d;letter-spacing:.12em;margin-bottom:10px}
+.modal-back{position:fixed;inset:0;z-index:1000;background:#020409aa;backdrop-filter:blur(7px);display:none;align-items:flex-end;justify-content:center}
+.modal-back.show{display:flex}
+.modal{width:min(680px,100%);max-height:86vh;overflow:auto;background:linear-gradient(160deg,#1a1a20,#0b0e14);border:1px solid #705936;border-bottom:0;border-radius:16px 16px 0 0;padding:17px max(14px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));box-shadow:0 -20px 60px #000b}
+.modal h3{margin:0 0 10px;color:#efd38b}.modal p{font-size:13px;line-height:1.8;color:#c2b8a3}
+@media(min-width:700px){.modal-back{align-items:center}.modal{border:1px solid #705936;border-radius:12px}}
+@media(max-width:380px){.avatar-orb{width:50px;height:50px}.hud-name{font-size:14px}.quick button{font-size:10px;padding:4px 6px}}
+
+<style>
+/* V11.0: 地图、战斗、秘境、角色立绘式卡片 */
+.xian-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:10px}
+.scene{
+ min-height:190px;border:1px solid #604d2b;border-radius:10px;position:relative;overflow:hidden;
+ background:
+ radial-gradient(circle at 50% 35%,#6f5b3a33 0 10%,transparent 34%),
+ linear-gradient(165deg,#15232a 0%,#101820 45%,#0b0d12 100%);
+}
+.scene:before{content:"";position:absolute;inset:0;background:
+ linear-gradient(160deg,transparent 50%,#06080d 51%),
+ linear-gradient(20deg,#17261f 0 20%,transparent 21%),
+ linear-gradient(150deg,transparent 0 61%,#19241d 62% 72%,transparent 73%);
+opacity:.9}
+.scene .moon{position:absolute;right:22px;top:18px;width:38px;height:38px;border-radius:50%;background:#e3d4a3;box-shadow:0 0 30px #dfcc9144}
+.scene .mount{position:absolute;bottom:0;left:0;right:0;height:82px;background:linear-gradient(145deg,transparent 24%,#0a1010 25% 48%,transparent 49%),linear-gradient(35deg,#0a1010 0 38%,transparent 39%)}
+.scene .label{position:absolute;left:13px;bottom:12px;color:#e8d18e;font-size:14px;text-shadow:0 2px 8px #000}
+.mapnodes{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:9px}
+.mapnode{min-height:50px;text-align:left;font-size:12px;background:#10151a;border:1px solid #4d412d}
+.mapnode b{display:block;color:#dfc47e}
+.battle{background:linear-gradient(145deg,#241719,#101016);border-color:#6c383c}
+.fighters{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;text-align:center}
+.fighter{padding:10px;border:1px solid #49352c;border-radius:8px;background:#0b0d12}
+.fighter .sigil{font-size:38px}
+.vs{font-size:18px;color:#d7a95c}
+.skillbar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:9px}
+.skillbar button{font-size:11px;padding:8px 3px}
+.quest{display:flex;gap:9px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #302b23}
+.quest:last-child{border-bottom:0}.quest .qicon{font-size:22px}.quest b{color:#dfc680;font-size:13px}.quest span{display:block;color:#9f967f;font-size:11px;line-height:1.6}
+@media(max-width:700px){.xian-grid{grid-template-columns:1fr}.scene{min-height:170px}.skillbar button{min-height:46px}}
+
+<style>
+/* V11.0 core gameplay polish */
+.corebar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.corechip{padding:8px;background:#0c1016;border:1px solid #433a2a;border-radius:7px;text-align:center}
+.corechip b{display:block;color:#e2c57e;font-size:14px}.corechip span{font-size:10px;color:#928a77}
+.action-dock{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.action-dock button{min-height:54px}
+.toast{position:fixed;z-index:2000;left:50%;bottom:92px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+background:#15130fef;border:1px solid #82683a;color:#ead28d;border-radius:8px;padding:10px 15px;font-size:12px;
+transition:.25s;box-shadow:0 8px 30px #0009;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:390px){.corebar{grid-template-columns:repeat(2,1fr)}.action-dock{grid-template-columns:repeat(2,1fr)}}
+</style>
+</style>
+</style>
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<div>✨⋆｡°✩ ༺ 天 道 已 启 · 天 命 待 择 ༻ ✩°｡⋆✨</div>
+<h1>Ref 修仙模拟器 · V8.1.3</h1><div class="small">「一念入道，万劫不悔。」</div>
+<p>单人 · 月令回合制 · 开放世界 · 天玄大陆</p>
+</header>
+
+<section id="create" class="card">
+<h2>🧑 角色创建</h2>
+<div class="formgrid">
+<label>姓名<input id="name" value="林玄"></label>
+<label>性别<select id="gender"><option>男</option><option>女</option></select></label>
+<label>种族<select id="race"><option>人族</option><option>妖族</option><option>灵族</option></select></label>
+<label>年龄<input id="age" type="number" min="16" max="99" value="18"></label>
+<label>灵根<select id="root"><option>随机</option><option>凡品</option><option>中品</option><option>上品</option><option>极品·天灵根</option><option>异灵根</option><option>废灵根</option></select></label>
+<label>出生地<select id="region">
+<option>中州圣城</option><option>东荒妖域</option><option>南明离火域</option><option>西极玄冰域</option><option>北冥瀚海</option><option>岭南百越</option><option>海外仙岛</option></select></label>
+<label>开局资产包<select id="pack">
+<option value="1">① 天生道体</option><option value="2">② 坊市学徒</option><option value="3">③ 没落血脉</option><option value="4">④ 遗孤散修</option><option value="5">⑤ 转世大能</option><option value="6">⑥ 佛道童子</option><option value="7">⑦ 炼丹世家</option><option value="8">⑧ 宗门杂役</option><option value="9">⑨ 铸剑山庄</option><option value="10">⑩ 大器晚成</option></select></label>
+<label>先天道韵<select id="dao">
+<option value="1">① 明察秋毫</option><option value="2">② 未卜先知</option><option value="3">③ 七窍玲珑</option><option value="4">④ 道音灌耳</option><option value="5">⑤ 过目不忘</option><option value="6">⑥ 五行亲和</option><option value="7">⑦ 磐石之志</option><option value="8">⑧ 天人感应</option><option value="9">⑨ 雷厉风行</option><option value="10">⑩ 奇货可居</option></select></label>
+</div>
+<div class="toolbar" style="margin-top:12px"><button class="primary" onclick="startGame()">🌌 开启仙途</button><button onclick="randomize()">🎲 全部随机</button></div>
+</section>
+
+<main id="game" class="hidden">
+<div class="toolbar" style="margin-bottom:10px">
+<button onclick="saveGame()">💾 保存</button><button onclick="loadGame()">📂 读取</button><button onclick="exportSave()">⬇️ 导出</button><button onclick="importSave()">⬆️ 导入</button><button class="danger" onclick="resetGame()">↻ 重开</button>
+</div>
+<div class="grid">
+<div>
+<section class="card" id="status"></section>
+<section class="card"><h2>🔮 天机简报</h2><div id="brief"></div></section>
+<section class="card"><h2>📜 未竟仙途</h2><div id="quests"></div></section>
+<section class="card"><h2>✍️ 决策罗盘 · 本月行动</h2><div id="options" class="options"></div><div class="small" style="margin-top:9px">你也可以点击自定义行动，世界会根据你的描述演化。</div><button style="margin-top:7px" onclick="customAction()">🖋️ 自定义行动</button></section>
+</div>
+<div>
+<section class="card"><h2>🗺️ 世界与人物</h2><div id="world"></div></section>
+<section class="card"><h2>🎒 储物袋</h2><div id="bag"></div></section>
+<section class="card"><h2>📖 仙途纪要</h2><div id="log" class="log"></div></section>
+</div>
+</div>
+</main>
+<div class="footer">Ref 修仙模拟器 V8.1.3 · 天玄大陆 · 单文件离线版 · 存档保存在浏览器本地</div>
+</div>
+
+<script>
+const packs={
+1:["天生道体",1,10,"《星辰锻体术》","圣体之路"],2:["坊市学徒",1,50,"《基础吐纳术》","财可通神"],
+3:["没落血脉",1,30,"《苍梧血引诀》","血脉复兴"],4:["遗孤散修",11,15,"《困兽诀》","逆境求生"],
+5:["转世大能",1,5,"《前世残篇》","再证大道"],6:["佛道童子",1,8,"《清心诀》","红尘问道"],
+7:["炼丹世家",1,80,"《丹火真解》","丹道至尊"],8:["宗门杂役",11,10,"《杂役吐纳法》","宗门逆袭"],
+9:["铸剑山庄",1,50,"《铸剑经》","百兵之祖"],10:["大器晚成",1,3,"《基础残卷》","我命由我不由天"]};
+const daoNames=["明察秋毫","未卜先知","七窍玲珑","道音灌耳","过目不忘","五行亲和","磐石之志","天人感应","雷厉风行","奇货可居"];
+const roots=["凡品","中品","上品","极品·天灵根","异灵根","废灵根"];
+const regions=["中州圣城","东荒妖域","南明离火域","西极玄冰域","北冥瀚海","岭南百越","海外仙岛"];
+let S=null;
+const rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+function log(t){S.logs.unshift({m:`${S.year}年${S.month}月`,t}); if(S.logs.length>100)S.logs.pop()}
+function randomize(){
+ document.getElementById("name").value=["陆玄","沈清河","顾长生","苏晚","叶无尘","宁红尘"][rand(0,5)];
+ document.getElementById("gender").selectedIndex=rand(0,1);
+ document.getElementById("race").selectedIndex=rand(0,2);
+ document.getElementById("age").value=rand(16,28);
+ document.getElementById("root").selectedIndex=rand(0,6);
+ document.getElementById("region").selectedIndex=rand(0,6);
+ document.getElementById("pack").value=rand(1,10);
+ document.getElementById("dao").value=rand(1,10);
+}
+function startGame(){
+ let p=+pack.value, pk=packs[p], r=root.value;
+ if(r==="随机") r=roots[rand(0,5)];
+ S={name:name.value,gender:gender.value,race:race.value,age:+age.value,region:region.value,root:r,pack:p,packName:pk[0],level:pk[1],xp:0,dao:+dao.value,daoLv:1,daoXp:0,daoBase:daoNames[+dao.value-1],year:1,month:1,stones:pk[2],weapon:p===9?"未开锋山庄剑":"凡器长剑",weaponLv:p===9?1:0,skill:pk[3],skillLv:1,power:0,insight:rand(8,14),heart:rand(8,14),body:rand(8,14),luck:rand(8,14),blood:rand(5,12),art:{丹道:0,炼器:0,制符:0},relations:[],items:["下品储物袋"],main:pk[4],mainStage:0,mainState:"待抉择",mainWait:0,logs:[],worldSeed:rand(1000,9999),yearEvents:[],injury:0};
+ document.getElementById("create").classList.add("hidden");document.getElementById("game").classList.remove("hidden");
+ log(`天道垂眸，你以【${S.packName}】身份踏入天玄大陆。灵根判定为【${S.root}】，先天道韵为【${S.daoBase}】。`);
+ render();
+}
+function realm(l){if(l<=10)return"凡人境";if(l<=20)return"炼气期";if(l<=40)return"筑基期";if(l<=60)return"金丹期";if(l<=80)return"元婴期";if(l<=95)return"化神期";return"渡劫/大乘"}
+function need(l){if(l<=10)return 50;if(l<=20)return 150;if(l<=40)return 350;if(l<=60)return 650;if(l<=80)return 1000;if(l<=95)return 1800;return 3000}
+function power(){let rootBonus={凡品:-20,中品:0,上品:20,"极品·天灵根":50,"异灵根":40,废灵根:-50}[S.root];return Math.max(1,Math.round((S.level+S.weaponLv+S.skillLv)*(1+rootBonus/100)))}
+function advanceXP(n){S.xp+=n;while(S.level<100&&S.xp>=need(S.level)){S.xp-=need(S.level);let old=S.level;S.level++;S.insight+=rand(1,3);S.heart+=rand(1,2);S.body+=rand(1,3);if(S.level%10===0){log(`⚡ 你修为圆满，突破至${realm(S.level)}·第${S.level}层！天道为你留下新的瓶颈。`)}else log(`修炼有所精进，修为达到 Lv.${S.level}。`)}}
+function choose(i){
+ const actions=[
+ ["闭关苦修","你闭关吐纳，灵气在经脉中循环。",()=>{advanceXP(rand(25,65));S.daoXp+=rand(3,9)}],
+ ["研读功法","你沉浸典籍，尝试理解功法深层运转。",()=>{advanceXP(rand(12,35));S.insight+=rand(1,3);S.skillLv=Math.min(100,S.skillLv+(Math.random()<.35?1:0));S.daoXp+=rand(2,7)}],
+ ["探索附近","你沿着灵脉与山野寻找机缘。",()=>explore()],
+ ["前往坊市","你走入坊市，观察货架与来往修士。",()=>market()],
+ ["结交人物","你主动寻找一位值得结交的修士。",()=>meet()],
+ ["修炼百艺","你投入一个月钻研百艺。",()=>{let a=Object.keys(S.art)[rand(0,2)];S.art[a]=Math.min(100,S.art[a]+rand(4,12));S.stones+=rand(2,18);log(`你精进【${a}】，并凭技艺获得${rand(2,18)}枚下品灵石。`)}],
+ ["挑战强敌","你主动寻找比自己更强的对手。",()=>battle(true)],
+ ["执行天命","你回应天道叩门，推进自己的天命。",()=>mainQuest()],
+ ["炼丹","你尝试炼制一炉丹药。",()=>craft()],
+ ["观察天象","你静观天地，试图捕捉一线机缘。",()=>{S.luck+=rand(1,3);S.daoXp+=rand(5,12);if(Math.random()<.12){S.stones+=rand(10,60);log("🌟 天人感应，一枚灵石从荒草中显现。")}else log("你观察天象良久，虽无大机缘，却感到心神清明。")}];
+ let [title,desc,fn]=actions[i%actions.length];log(`【${title}】${desc}`);fn();endTurn();
+}
+function explore(){let x=Math.random();if(x<.18){let n=rand(20,100);S.stones+=n;S.items.push("不知名灵草");log(`🌿 你在荒谷发现灵草与${n}枚灵石。`)}else if(x<.3){log("⚠️ 你触发妖兽遭遇！");battle(false)}else{advanceXP(rand(10,35));log("探索无惊无险，你找到一处灵气尚可的小灵脉。")}}
+function market(){let n=rand(5,35);if(S.stones>=n){S.stones-=n;S.items.push("聚气丹");log(`你花费${n}枚下品灵石购得一枚聚气丹。`)}else log("你囊中羞涩，只能在坊市听闻几则消息。")}
+function meet(){let names=["陈青","柳月","韩墨","白芷","赵恒","宁远","苏瑶","秦川"];let n=names[rand(0,names.length-1)];let found=S.relations.find(x=>x.name===n);if(found){found.favor=Math.min(100,found.favor+rand(4,12));log(`你与【${n}】再次相逢，关系更加熟络。`)}else{S.relations.push({name:n,favor:rand(20,45),realm:realm(rand(Math.max(1,S.level-8),Math.min(95,S.level+8)))});log(`你结识了【${n}】，此人似乎另有一番仙缘。`)}}
+function battle(challenge){
+ let enemy=Math.max(5,S.level+rand(challenge?6: -3,challenge?22:8));let ep=enemy+rand(0,30);let pp=power();let base=20+(pp-ep);let mod=0;if(S.dao===8)mod+=5;if(S.dao===2)mod+=4;let roll=rand(1,100);let chance=Math.max(5,Math.min(95,base+mod));let win=roll<=chance;
+ if(win){let gain=rand(25,70);advanceXP(gain);let loot=rand(10,60);S.stones+=loot;S.items.push("战利品");log(`⚔️ 斗法胜利！你的真实战力约${pp}，对手战力约${ep}。命运站在你这一边，你获得${gain}修为与${loot}枚灵石。`)}
+ else{let loss=rand(1,Math.max(1,Math.min(4,Math.floor((ep-pp)/20)+1)));S.level=Math.max(1,S.level-loss);S.injury=rand(1,3);log(`💥 斗法失利。你受到重创，修为倒退${loss}级，需休养${S.injury}月。`)}
+}
+function mainQuest(){S.mainState="进行中";S.mainStage++;S.daoXp+=rand(6,15);advanceXP(rand(20,60));S.items.push("天命线索");log(`🔴【天命·${S.main}】命途推进至阶段 ${S.mainStage}。你获得一枚关键线索。`);if(S.mainStage>=6){S.mainState="已完成";log(`🌠 天命终章已开启：你终于站在自己的大道尽头。可继续留世，也可尝试飞升。`)}}
+function craft(){if(S.stones<8){log("灵石不足，无法采购辅材。");return}S.stones-=8;S.art.丹道+=rand(3,8);if(Math.random()<.55){S.items.push("自炼聚气丹");log("🧪 炼丹成功，你得到一枚聚气丹。")}else log("丹炉火候失控，本月只积累了些炼丹经验。")}
+function endTurn(){
+ if(S.injury>0)S.injury--;
+ if(S.daoXp>=80){S.daoLv++;S.daoXp=0;log(`🌟 先天道韵【${S.daoBase}】有所提升，达到 Lv.${S.daoLv}。`)}
+ if(S.month===12){S.year++;S.month=1;S.age++;S.mainWait++;worldTick()}else S.month++;
+ if(S.month===1||S.month===6){S.yearEvents=[]}
+ render();
+}
+function worldTick(){let e=["太虚宗与玄阴殿边境灵脉争端升级。","东荒疑似有上古洞府禁制松动。","丹盟宣布聚气丹价格下降一成。","一位陌生金丹真人在海外仙岛现身。","北冥瀚海出现大型拍卖会传闻。"];S.yearEvents=[e[rand(0,e.length-1)],e[rand(0,e.length-1)]];log("🌍 新的一年开始，天玄大陆继续自行演化。")}
+function render(){
+ document.getElementById("status").innerHTML=`<h2>✨ 本月修仙状态</h2>
+ <div class="small">天玄历·${S.year}年·${S.month}月　🎂 ${S.age}岁　📍 ${S.region}</div><div class="sep"></div><div class="small gold">༺ 当前道途 · ${realm(S.level)} · 天命：${S.main} ༻</div>\n <div class="stats">
+ <div class="stat">🧬 修为<b>${realm(S.level)} Lv.${S.level}</b><div class="bar"><i style="width:${Math.min(100,S.xp/need(S.level)*100)}%"></i></div><span class="small">${S.xp}/${need(S.level)} 修为</span></div>
+ <div class="stat">⚔️ 战力<b>${power()}</b><span class="small">装备 Lv.${S.weaponLv} · 功法 Lv.${S.skillLv}</span></div>
+ <div class="stat">🌟 道韵<b>${S.daoBase} Lv.${S.daoLv}</b><span class="small">${S.daoXp}/80</span></div>
+ <div class="stat">💎 灵石<b>${S.stones}</b><span class="small">下品灵石</span></div></div>
+ <div class="sep"></div><div class="two"><div>悟性 <b>${S.insight}</b><br>道心 <b>${S.heart}</b></div><div>根骨 <b>${S.body}</b><br>气运 <b>${S.luck}</b></div></div>
+ <div class="sep"></div><span class="pill">种族：${S.race}</span> <span class="pill">灵根：${S.root}</span> <span class="pill">主线：${S.main}</span>
+ <p class="small">功法：${S.skill}　｜　法宝：${S.weapon}　｜　伤势：${S.injury?`休养${S.injury}月`:"无"}</p>`;
+ document.getElementById("brief").innerHTML=(S.yearEvents.length?S.yearEvents:["中州坊市人流渐多，天机暂未显露重大异象。"]).map(x=>`<div class="event">• ${x}</div>`).join("");
+ document.getElementById("quests").innerHTML=`<div class="event"><span class="tag">🔴 天命</span><b>${S.main}</b>　阶段 ${S.mainStage}　状态：${S.mainState}<br><span class="small">你的选择将决定天命最终形态。错过主线不会阻止世界继续运转。</span></div>`;
+ let titles=["闭关修炼","研读功法","探索附近","前往坊市","结交人物","修炼百艺","⚔️ 挑战强敌","🔴 推进天命","炼丹制艺","观察天象"];
+ document.getElementById("options").innerHTML=titles.map((x,i)=>`<button class="opt" onclick="choose(${i})"><strong>${String(i+1).padStart(2,"0")} · ${x}</strong><br><span class="small">${["积累修为与道韵经验","提高悟性并精进功法","寻找灵材、秘境与妖兽","交易物资并收集消息","建立或维护道缘","提升一项修仙百艺","高风险越级斗法","推进当前天命主线","炼制丹药获取技艺经验","观天悟道提升气运"][i]}</span></button>`).join("");
+ document.getElementById("world").innerHTML=`<p>🌐 当前世界种子：${S.worldSeed}</p><p>🗺️ ${S.region} · 灵脉${randStatic("中","高","极高")} · 妖兽密度${randStatic("低","中","高")}</p><p>👥 道缘：${S.relations.length}人</p>`+(S.relations.slice(0,8).map(r=>`<div class="event">👤 ${r.name} · ${r.realm} · 亲密 ${r.favor}</div>`).join("")||"<span class=small>尚无深交之人。</span>");
+ document.getElementById("bag").innerHTML=`<div>🗡️ ${S.weapon}　📜 ${S.skill}</div><div class="sep"></div>${S.items.slice(-12).map(x=>`<span class="pill">${x}</span>`).join(" ")}`;
+ document.getElementById("log").innerHTML=S.logs.map(x=>`<div class="event"><span class="tag">${x.m}</span>${x.t}</div>`).join("");
+}
+function randStatic(a,b,c){return [a,b,c][(S.worldSeed+S.year+S.month)%3]}
+function customAction(){let t=prompt("描述你本月想做的一件事：");if(!t)return;log(`🖋️ 你自由行动：「${t}」`);let l=t; if(/战|杀|挑战|决斗/.test(l))battle(true);else if(/炼丹|丹/.test(l))craft();else if(/坊市|买|卖|交易/.test(l))market();else if(/人|交友|拜访|师|道侣/.test(l))meet();else if(/闭关|修炼|打坐/.test(l)){advanceXP(rand(20,60));S.daoXp+=rand(3,10)}else{advanceXP(rand(8,30));S.luck+=rand(0,2);log("天道未给出明确答案，但你的行动改变了未来的某个微小分支。")}endTurn()}
+function saveGame(){localStorage.setItem("refXiuxianV813",JSON.stringify(S));log("💾 存档完成。道果已寄于本地。");render()}
+function loadGame(){let x=localStorage.getItem("refXiuxianV813");if(!x){alert("暂无本地存档");return}S=JSON.parse(x);document.getElementById("create").classList.add("hidden");document.getElementById("game").classList.remove("hidden");render()}
+function exportSave(){if(!S)return;let blob=new Blob([JSON.stringify(S)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="ref修仙存档.json";a.click()}
+function importSave(){let i=document.createElement("input");i.type="file";i.accept=".json";i.onchange=()=>{let r=new FileReader();r.onload=()=>{try{S=JSON.parse(r.result);document.getElementById("create").classList.add("hidden");document.getElementById("game").classList.remove("hidden");render()}catch(e){alert("存档格式无效")}};r.readAsText(i.files[0])};i.click()}
+function resetGame(){if(confirm("确定重开？当前未导出的进度将丢失。"))location.reload()}
+</script>
+<script>
+document.addEventListener('touchstart',function(e){if(e.touches.length>1)e.preventDefault()},{passive:false});
+</script>
+<nav id="mobileNav" aria-label="仙途导航">
+ <button class="active" data-target="status"><span>☯</span>道途</button>
+ <button data-target="actionCard"><span>⚔️</span>行动</button>
+ <button data-target="worldCard"><span>🗺️</span>天下</button>
+ <button data-target="relationsCard"><span>👥</span>道缘</button>
+ <button data-target="bagCard"><span>🎒</span>储物</button>
+</nav>
+<script>
+(function(){
+ const nav=document.getElementById('mobileNav');
+ if(!nav)return;
+ nav.querySelectorAll('button').forEach(btn=>{
+   btn.addEventListener('click',()=>{
+     nav.querySelectorAll('button').forEach(x=>x.classList.remove('active'));
+     btn.classList.add('active');
+     const el=document.getElementById(btn.dataset.target);
+     if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+   });
+ });
+})();
+</script>
+
+<div class="modal-back" id="quickModal" onclick="if(event.target===this)closeQuick()">
+ <div class="modal">
+  <h3 id="quickTitle">仙途</h3>
+  <div id="quickBody"></div>
+  <div class="toolbar" style="margin-top:12px">
+   <button class="primary" onclick="closeQuick()">返回仙途</button>
+  </div>
+ </div>
+</div>
+<script>
+function openQuick(type){
+ const m=document.getElementById('quickModal'),t=document.getElementById('quickTitle'),b=document.getElementById('quickBody');
+ if(type==='save'){t.textContent='💾 道果存档';b.innerHTML='<p>本页面继续使用浏览器本地存档。建议定期点击游戏内的保存按钮，并将道果码记录下来。</p><p class="gold">道果随仙途而存，莫待劫来方悔。</p>'}
+ else{t.textContent='📜 天道提示';b.innerHTML='<p>世界不会因为你沉默而停止。NPC、宗门、秘境与势力仍会自行演化。</p><p>你可以随时无视当前选项，自由描述自己的行动。</p>'}
+ m.classList.add('show');
+}
+function closeQuick(){document.getElementById('quickModal').classList.remove('show')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeQuick()});
+</script>
+
+<div class="card mobileSection" id="xianWorld">
+ <h2>🏔️ 天玄灵图 · 当前场景</h2>
+ <div class="xian-grid">
+  <div>
+   <div class="scene">
+    <div class="moon"></div><div class="mount"></div>
+    <div class="label">📍 当前：天玄大陆 · 中州</div>
+   </div>
+   <div class="mapnodes">
+    <button class="mapnode" onclick="xianToast('中州圣城','宗门林立，坊市繁华。')"><b>🏯 中州圣城</b>宗门 · 坊市</button>
+    <button class="mapnode" onclick="xianToast('东荒妖域','妖兽密集，古洞府传闻升温。')"><b>🐉 东荒妖域</b>妖域 · 炼体</button>
+    <button class="mapnode" onclick="xianToast('南明离火域','炼器圣地，黑市活跃。')"><b>🔥 南明离火</b>炼器 · 黑市</button>
+    <button class="mapnode" onclick="xianToast('西极玄冰域','剑修与阵法传承之地。')"><b>❄️ 西极玄冰</b>剑修 · 阵法</button>
+   </div>
+  </div>
+  <div>
+   <div class="quest"><div class="qicon">🔮</div><div><b>天机异动</b><span>附近灵脉出现异常波动，似有秘境即将开启。</span></div></div>
+   <div class="quest"><div class="qicon">👤</div><div><b>人物轶闻</b><span>一名陌生金丹真人在坊市停留，身份暂不可知。</span></div></div>
+   <div class="quest"><div class="qicon">💎</div><div><b>行情</b><span>本月妖兽内丹价格上涨，适合猎妖或出售库存。</span></div></div>
+  </div>
+ </div>
+</div>
+
+<div class="card mobileSection battle" id="battleDemo">
+ <h2>⚔️ 斗法演武场</h2>
+ <div class="fighters">
+  <div class="fighter"><div class="sigil">🧑‍🦱</div><b class="gold">你</b><div class="small">战力：<span id="playerPower">48</span></div><div class="bar"><i style="width:78%"></i></div></div>
+  <div class="vs">⚡<br>VS</div>
+  <div class="fighter"><div class="sigil">👹</div><b class="dangerTxt">敌修</b><div class="small">战力：<span id="enemyPower">55</span></div><div class="bar"><i style="width:66%"></i></div></div>
+ </div>
+ <div class="skillbar">
+  <button onclick="battleMove('稳守')">🛡️ 稳守</button>
+  <button onclick="battleMove('强攻')">⚔️ 强攻</button>
+  <button onclick="battleMove('奇袭')">🌪️ 奇袭</button>
+  <button onclick="battleMove('遁走')">💨 遁走</button>
+ </div>
+ <div id="battleLog" class="small" style="margin-top:9px;text-align:center">斗法尚未开始。</div>
+</div>
+
+<script>
+function xianToast(title,text){
+ const m=document.getElementById('quickModal'),t=document.getElementById('quickTitle'),b=document.getElementById('quickBody');
+ if(m&&t&&b){t.textContent='🗺️ '+title;b.innerHTML='<p>'+text+'</p><p class="gold">是否将此地列入本月行动目标？</p>';m.classList.add('show')}
+}
+function battleMove(move){
+ const log=document.getElementById('battleLog');
+ const msgs={
+  '稳守':'你收拢真元，暂避锋芒。对手的第一击擦身而过。',
+  '强攻':'你催动功法正面压上，剑光震散对方护体灵气！',
+  '奇袭':'你故意露出破绽，借地势一闪，成功抢得先手！',
+  '遁走':'你掐诀化虹，拉开距离。留得青山在，不怕没柴烧。'
+ };
+ log.innerHTML='<span class="gold">【'+move+'】</span> '+msgs[move]+' <span class="goodTxt">命运骰子：小有机缘</span>';
+}
+</script>
+
+<div class="card mobileSection" id="coreGame">
+ <h2>☯️ 仙途核心状态</h2>
+ <div class="corebar">
+  <div class="corechip"><b id="gLevel">1</b><span>修为等级</span></div>
+  <div class="corechip"><b id="gPower">12</b><span>真实战力</span></div>
+  <div class="corechip"><b id="gStone">10</b><span>下品灵石</span></div>
+  <div class="corechip"><b id="gAge">16</b><span>骨龄</span></div>
+ </div>
+ <div class="sep"></div>
+ <div class="action-dock">
+  <button class="good" onclick="coreAct('cultivate')">🧘 吐纳修炼</button>
+  <button onclick="coreAct('explore')">🗺️ 外出探索</button>
+  <button onclick="coreAct('market')">🏮 逛坊市</button>
+  <button onclick="coreAct('alchemy')">🔥 炼制丹药</button>
+  <button onclick="coreAct('rest')">🌙 调息休养</button>
+  <button class="danger" onclick="coreAct('risk')">⚡ 冒险寻机</button>
+ </div>
+ <div id="coreResult" class="event" style="margin-top:8px">请选择本月主要行动。</div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+window.CoreGame={level:1,power:12,stone:10,age:16,xp:0,month:1};
+function coreRefresh(){
+ const s=window.CoreGame;
+ document.getElementById('gLevel').textContent=s.level;
+ document.getElementById('gPower').textContent=s.power;
+ document.getElementById('gStone').textContent=s.stone;
+ document.getElementById('gAge').textContent=s.age;
+ const n=document.getElementById('coreResult');
+ return n;
+}
+function coreToast(t){
+ const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');
+ clearTimeout(window._toast);window._toast=setTimeout(()=>e.classList.remove('show'),1700);
+}
+function coreAct(a){
+ const s=window.CoreGame, r=coreRefresh();
+ if(a==='cultivate'){
+   s.xp+=18;s.power+=1;
+   if(s.xp>=80){s.xp-=80;s.level++;s.power+=4;coreToast('✨ 小有所成 · 修为突破一层')}
+   r.innerHTML='🧘 你运转周天，灵气沿经脉缓缓流转。 <span class="goodTxt">修为经验 +18，战力 +1。</span>';
+ }else if(a==='explore'){
+   const roll=Math.random();
+   if(roll<.25){s.stone+=25;r.innerHTML='🗺️ 你在荒坡发现一处废弃储物袋。 <span class="gold">获得下品灵石 ×25。</span>'}
+   else if(roll<.55){s.xp+=10;r.innerHTML='🌿 你发现一株灵草并借其灵气修炼。 <span class="goodTxt">修为经验 +10。</span>'}
+   else{r.innerHTML='🌫️ 山路平静无事，只听见远处妖兽低吼。 <span class="small">你选择暂避锋芒。</span>'}
+ }else if(a==='market'){
+   if(s.stone>=5){s.stone-=5;s.xp+=6;r.innerHTML='🏮 你在坊市购入一枚聚气丹并当场服下。 <span class="goodTxt">灵石 -5，修为经验 +6。</span>'}
+   else r.innerHTML='💰 囊中羞涩，掌柜只给了你一个意味深长的眼神。';
+ }else if(a==='alchemy'){
+   if(s.stone>=8){s.stone-=8;s.stone+=14;r.innerHTML='🔥 你炼成一炉低阶聚气丹并售出。 <span class="gold">净得灵石 +6。</span>'}
+   else r.innerHTML='🔥 灵材不足，暂时无法开炉。';
+ }else if(a==='rest'){
+   s.age+=1;r.innerHTML='🌙 你闭门调息，伤势与疲惫尽去。 <span class="goodTxt">月令推进，状态稳定。</span>';
+ }else{
+   const roll=Math.random();
+   if(roll<.45){s.power+=6;s.xp+=25;r.innerHTML='⚡ 你闯入一处险地，竟得机缘！ <span class="gold">战力 +6，修为经验 +25。</span>'}
+   else{s.power=Math.max(1,s.power-3);r.innerHTML='💀 凶险突至，你负伤退走。 <span class="dangerTxt">战力暂时 -3。</span>'}
+ }
+ coreRefresh();
+}
+coreRefresh();
+</script>
+
+<style>
+.v11-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.v11-panel{background:#0b0e13;border:1px solid #4a3d28;border-radius:9px;padding:10px}
+.v11-panel h3{margin:0 0 8px;color:#d9bd79;font-size:13px}
+.v11-meter{height:7px;background:#24211b;border-radius:9px;overflow:hidden;margin-top:5px}
+.v11-meter i{display:block;height:100%;background:linear-gradient(90deg,#67502d,#d5b56c);width:20%}
+.v11-list{font-size:11px;line-height:1.8;color:#b8b09e}
+.v11-list b{color:#e5d49b}
+@media(max-width:390px){.v11-grid{grid-template-columns:1fr}}
+</style>
+
+<div class="card mobileSection">
+ <h2>🧬 V11 · 修仙核心面板</h2>
+ <div class="v11-grid">
+  <div class="v11-panel">
+   <h3>🌿 五维道基</h3>
+   <div class="v11-list">
+    悟性 <b id="gWu">50</b><div class="v11-meter"><i id="mWu"></i></div>
+    道心 <b id="gXin">50</b><div class="v11-meter"><i id="mXin"></i></div>
+    根骨 <b id="gGen">50</b><div class="v11-meter"><i id="mGen"></i></div>
+    气运 <b id="gYun">50</b><div class="v11-meter"><i id="mYun"></i></div>
+   </div>
+  </div>
+  <div class="v11-panel">
+   <h3>🌟 先天道韵</h3>
+   <div class="v11-list">
+    <b id="gDao">明察秋毫</b><br>
+    探索与识破幻术判定强化<br>
+    道韵等级：<b id="gDaoLv">1</b>
+    <div class="v11-meter"><i id="mDao"></i></div>
+   </div>
+  </div>
+ </div>
+ <div class="sep"></div>
+ <div class="v11-grid">
+  <div class="v11-panel">
+   <h3>📜 天命</h3>
+   <div class="v11-list"><b id="gDestiny">我命由我不由天</b><br>阶段：<b id="gStage">启程</b><br>状态：<span class="gold">待抉择</span></div>
+  </div>
+  <div class="v11-panel">
+   <h3>👥 道缘</h3>
+   <div class="v11-list" id="gRelations">暂无深交 NPC<br>世界正在自行演化……</div>
+  </div>
+ </div>
+</div>
+
+<div class="card mobileSection">
+ <h2>🎲 本月世界演化</h2>
+ <div class="event" id="worldEvent">天机正在推演……</div>
+ <button onclick="v11Advance()">🌙 推演下一个月</button>
+ <button onclick="v11Destiny()">🔮 触发天命抉择</button>
+</div>
+
+<script>
+window.V11=window.V11||{wu:50,xin:50,gen:50,yun:50,dao:1,stage:0,rel:0,month:1};
+const stages=['启程','机缘初现','道途分歧','风云渐起','宿命相逢','大道争锋','终幕'];
+const events=[
+ '中州坊市灵材价格出现异常波动，几家商会正在暗中囤货。',
+ '东荒妖兽活动频繁，有散修声称发现古洞府入口。',
+ '一名筑基修士突然失踪，最后出现地点留下陌生剑痕。',
+ '附近宗门发布招募令，外门弟子名额增加。',
+ '夜空出现紫色流星，天机阁推测可能有秘境开启。',
+ '某位金丹真人出关，附近势力开始重新评估彼此关系。'
+];
+function v11Refresh(){
+ let s=V11;
+ for(const [id,val] of [['gWu',s.wu],['gXin',s.xin],['gGen',s.gen],['gYun',s.yun]])document.getElementById(id).textContent=val;
+ document.getElementById('mWu').style.width=s.wu+'%';
+ document.getElementById('mXin').style.width=s.xin+'%';
+ document.getElementById('mGen').style.width=s.gen+'%';
+ document.getElementById('mYun').style.width=s.yun+'%';
+ document.getElementById('gDaoLv').textContent=s.dao;
+ document.getElementById('mDao').style.width=Math.min(100,s.dao*10)+'%';
+ document.getElementById('gStage').textContent=stages[s.stage];
+ document.getElementById('gRelations').innerHTML=s.rel?
+   '🧑‍🦳 神秘散修「沈砚」：<b>熟识</b><br>好感：'+(35+s.rel):
+   '暂无深交 NPC<br>世界正在自行演化……';
+}
+function v11Advance(){
+ const s=V11;s.month++;
+ const e=events[Math.floor(Math.random()*events.length)];
+ if(Math.random()<.35)s.rel++;
+ if(Math.random()<.25)s.dao++;
+ document.getElementById('worldEvent').innerHTML='🌙 天玄历 · 第 '+s.month+' 月<br>📜 '+e;
+ v11Refresh();
+}
+function v11Destiny(){
+ const s=V11;
+ if(s.stage<stages.length-1){
+  s.stage++;
+  s.wu+=2;s.xin+=2;s.yun+=1;
+  document.getElementById('worldEvent').innerHTML='🔮 <b>天命叩门</b><br>你感到冥冥之中有一线因果正在靠近。你选择主动踏入这条道路。<br><span class="gold">道基获得提升，天命阶段推进。</span>';
+ }else{
+  document.getElementById('worldEvent').innerHTML='✨ 天命已至终章。你的选择将决定最终封号与结局。';
+ }
+ v11Refresh();
+}
+v11Refresh();
+</script>
+
+<style>
+.v12-map{position:relative;height:240px;border:1px solid #51432b;border-radius:12px;overflow:hidden;
+background:radial-gradient(circle at 25% 35%,#3b4630 0 9%,transparent 10%),radial-gradient(circle at 70% 30%,#343c2c 0 13%,transparent 14%),linear-gradient(145deg,#121a17,#182016 55%,#0b1110)}
+.node{position:absolute;padding:7px 9px;border:1px solid #8a6d3d;background:#11140fdd;border-radius:9px;color:#e4ce93;font-size:11px;box-shadow:0 3px 14px #0008}
+.node.on{box-shadow:0 0 0 1px #d2b26c,0 0 18px #80642d88}
+.route{position:absolute;height:2px;background:#77613b88;transform-origin:left center}
+.v12-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.v12-item{background:#0c1013;border:1px solid #413927;border-radius:8px;padding:9px;font-size:11px}
+.v12-item b{color:#dfc47f}
+.inventory{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.slot{min-height:52px;border:1px solid #3d3528;background:#101318;border-radius:8px;text-align:center;padding:7px;font-size:10px}
+.slot strong{display:block;font-size:17px}
+@media(max-width:390px){.inventory{grid-template-columns:repeat(3,1fr)}}
+</style>
+
+<div class="card mobileSection">
+<h2>🗺️ 天玄灵图 · V12</h2>
+<div class="v12-map">
+ <div class="route" style="left:24%;top:48%;width:38%;transform:rotate(-18deg)"></div>
+ <div class="route" style="left:61%;top:43%;width:29%;transform:rotate(32deg)"></div>
+ <div class="route" style="left:34%;top:55%;width:40%;transform:rotate(24deg)"></div>
+ <div class="node on" style="left:8%;top:39%" onclick="v12Travel('中州圣城')">🏯 中州圣城</div>
+ <div class="node" style="left:57%;top:20%" onclick="v12Travel('西极玄冰域')">❄️ 西极玄冰域</div>
+ <div class="node" style="left:77%;top:56%" onclick="v12Travel('北冥瀚海')">🌊 北冥瀚海</div>
+ <div class="node" style="left:26%;top:70%" onclick="v12Travel('东荒妖域')">🐉 东荒妖域</div>
+</div>
+<div id="travelLog" class="event" style="margin-top:8px">📍 当前：中州圣城 · 选择地图节点移动。</div>
+</div>
+
+<div class="card mobileSection">
+<h2>🎒 储物袋</h2>
+<div class="inventory">
+ <div class="slot">🪨<strong id="ivStone">10</strong>灵石</div>
+ <div class="slot">🌿<strong id="ivHerb">2</strong>灵草</div>
+ <div class="slot">💊<strong id="ivPill">1</strong>聚气丹</div>
+ <div class="slot">⚔️<strong>Lv.0</strong>凡器长剑</div>
+ <div class="slot">📜<strong>1</strong>功法残卷</div>
+ <div class="slot">🧿<strong>0</strong>法宝</div>
+</div>
+</div>
+
+<div class="card mobileSection">
+<h2>⚔️ 斗法</h2>
+<div class="v12-grid">
+ <button onclick="v12Fight('稳守')">🛡️ 稳守</button>
+ <button onclick="v12Fight('强攻')">⚔️ 强攻</button>
+ <button onclick="v12Fight('奇袭')">🌪️ 奇袭</button>
+ <button onclick="v12Fight('遁走')">💨 遁走</button>
+</div>
+<div id="fightLog" class="event" style="margin-top:8px">尚未进入战斗。</div>
+</div>
+
+<script>
+window.V12=window.V12||{place:'中州圣城',stone:10,herb:2,pill:1};
+function v12Travel(place){
+ const s=V12;
+ if(place===s.place){document.getElementById('travelLog').innerHTML='📍 你已在'+place+'。';return}
+ const cost=place==='北冥瀚海'?12:8;
+ if(s.stone<cost){document.getElementById('travelLog').innerHTML='💰 灵石不足，无法支付本次路费。';return}
+ s.stone-=cost;s.place=place;
+ document.getElementById('ivStone').textContent=s.stone;
+ document.getElementById('travelLog').innerHTML='🗺️ 你踏上灵舟，经过数日赶路，抵达 <b>'+place+'</b>。<br>✨ 新区域已加入你的行迹记录。';
+}
+function v12Fight(style){
+ const roll=Math.random(), log=document.getElementById('fightLog');
+ let win=(style==='强攻'?roll<.62:style==='奇袭'?roll<.58:style==='稳守'?roll<.48:false);
+ if(style==='遁走'){log.innerHTML='💨 你果断收敛气息遁走。<br><span class="gold">战斗结束，无收益亦无损失。</span>';return}
+ if(win){V12.pill+=1;document.getElementById('ivPill').textContent=V12.pill;
+  log.innerHTML='⚡ <b>'+style+'</b>奏效！你抓住对手破绽，一剑制胜。<br><span class="gold">战利品：聚气丹 ×1</span>'}
+ else{log.innerHTML='🌫️ <b>'+style+'</b>未能奏效。对手灵压逼近，你负伤退开。<br><span class="dangerTxt">本次斗法失败，但你成功脱离战场。</span>'}
+}
+</script>
+
+<style>
+.v13-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.npc{background:#0c1014;border:1px solid #403727;border-radius:10px;padding:10px}
+.npc h3{margin:0 0 4px;color:#dec17c;font-size:13px}.npc p{margin:4px 0;font-size:10px;color:#a9a18f}
+.relbar{height:6px;background:#24211d;border-radius:8px;overflow:hidden}.relbar i{display:block;height:100%;width:35%;background:linear-gradient(90deg,#705331,#d8bb73)}
+.badge{display:inline-block;padding:2px 6px;border:1px solid #5c4b30;border-radius:10px;font-size:9px;color:#c9b17a}
+@media(max-width:390px){.v13-grid{grid-template-columns:1fr}}
+</style>
+
+<div class="card mobileSection">
+<h2>👥 道缘 · NPC</h2>
+<div class="v13-grid">
+ <div class="npc">
+  <h3>🧑‍🦳 沈砚 · 散修</h3><span class="badge">炼气七层</span>
+  <p>性格：谨慎、重诺</p><p>目标：寻找失散师妹</p>
+  <p>好感：<b id="relShen">35</b>/100</p><div class="relbar"><i id="barShen"></i></div>
+  <button onclick="v13Talk('shen')">💬 交谈</button>
+  <button onclick="v13Gift('shen')">🎁 赠礼</button>
+ </div>
+ <div class="npc">
+  <h3>🏮 柳掌柜 · 坊市商人</h3><span class="badge">凡人·商贾</span>
+  <p>性格：精明、圆滑</p><p>目标：扩大坊市货源</p>
+  <p>好感：<b id="relLiu">28</b>/100</p><div class="relbar"><i id="barLiu"></i></div>
+  <button onclick="v13Talk('liu')">💬 交谈</button>
+  <button onclick="v13Gift('liu')">🎁 赠礼</button>
+ </div>
+</div>
+<div id="npcLog" class="event" style="margin-top:8px">NPC拥有自己的目标；你不干预时，他们也会继续行动。</div>
+</div>
+
+<div class="card mobileSection">
+<h2>🏯 宗门</h2>
+<div class="v13-grid">
+ <div class="npc"><h3>⚔️ 太虚宗</h3><p>势力：正道 · T1</p><p>门槛：炼气期</p><button onclick="v13Join()">📜 申请加入</button></div>
+ <div class="npc"><h3>🌑 玄阴殿</h3><p>势力：魔道 · T1</p><p>门槛：特殊机缘</p><button onclick="v13Visit()">👁️ 暗中拜访</button></div>
+</div>
+<div id="sectLog" class="event" style="margin-top:8px">当前身份：散修过客。</div>
+</div>
+
+<div class="card mobileSection">
+<h2>📜 本月 NPC 动态</h2>
+<div id="npcWorld" class="event">天机正在观察众生……</div>
+<button onclick="v13Tick()">🌙 推演 NPC 本月行动</button>
+</div>
+
+<script>
+window.V13=window.V13||{shen:35,liu:28,sect:'散修过客'};
+function v13Draw(){
+ document.getElementById('relShen').textContent=V13.shen;
+ document.getElementById('relLiu').textContent=V13.liu;
+ document.getElementById('barShen').style.width=V13.shen+'%';
+ document.getElementById('barLiu').style.width=V13.liu+'%';
+}
+function v13Talk(who){
+ if(who==='shen'){V13.shen=Math.min(100,V13.shen+7);document.getElementById('npcLog').innerHTML='🧑‍🦳 沈砚与你谈及师妹失踪之事。<br><span class="gold">好感 +7。你获得了一条东荒秘境传闻。</span>'}
+ else{V13.liu=Math.min(100,V13.liu+5);document.getElementById('npcLog').innerHTML='🏮 柳掌柜与你聊起近期灵材行情。<br><span class="gold">好感 +5。坊市交易信息更加完整。</span>'}
+ v13Draw();
+}
+function v13Gift(who){
+ if((window.V12?.stone||10)<5){document.getElementById('npcLog').innerHTML='💰 你囊中羞涩，暂时拿不出像样的礼物。';return}
+ window.V12.stone-=5;
+ document.getElementById('ivStone').textContent=window.V12.stone;
+ if(who==='shen')V13.shen=Math.min(100,V13.shen+12);else V13.liu=Math.min(100,V13.liu+10);
+ document.getElementById('npcLog').innerHTML='🎁 你送出一件小礼物，对方明显放下戒心。<br><span class="gold">道缘提升。</span>';
+ v13Draw();
+}
+function v13Join(){
+ V13.sect='太虚宗·外门弟子';
+ document.getElementById('sectLog').innerHTML='⚔️ 你通过基础问询，暂获外门身份。<br><span class="gold">解锁：宗门任务、藏经阁、外门大比。</span>';
+}
+function v13Visit(){
+ document.getElementById('sectLog').innerHTML='🌑 你在夜色中接触玄阴殿外围执事。<br><span class="dangerTxt">对方没有信任你，但记住了你的气息。</span>';
+}
+function v13Tick(){
+ const r=Math.random(),box=document.getElementById('npcWorld');
+ if(r<.33){V13.shen=Math.min(100,V13.shen+3);box.innerHTML='🧑‍🦳 沈砚独自离开坊市，前往东荒寻找线索。<br>他的仙途正在自行推进。'}
+ else if(r<.66){V13.liu=Math.min(100,V13.liu+2);box.innerHTML='🏮 柳掌柜购入一批灵草，坊市聚气丹价格下降。<br>世界经济发生细微变化。'}
+ else{box.innerHTML='⚔️ 太虚宗与附近小宗门发生一次资源争执。<br>暂未波及你的所在区域。'}
+ v13Draw();
+}
+v13Draw();
+</script>
+
+<style>
+.v14-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.v14-stat{padding:8px;background:#0b1015;border:1px solid #423927;border-radius:8px;text-align:center;font-size:10px}
+.v14-stat b{display:block;color:#e1c47d;font-size:14px}
+.quest{padding:10px;border-left:2px solid #9b7b3e;background:#0d1115;margin:6px 0;border-radius:6px;font-size:11px}
+.eq{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.eqslot{padding:10px;border:1px solid #433a2b;background:#10141a;border-radius:8px;font-size:10px}
+.eqslot b{color:#ddc17c}
+</style>
+
+<div class="card mobileSection">
+<h2>⚔️ V14 · 修士战斗面板</h2>
+<div class="v14-stats">
+ <div class="v14-stat"><b id="hp">100/100</b>气血</div>
+ <div class="v14-stat"><b id="qi">60/60</b>真元</div>
+ <div class="v14-stat"><b id="enemy">42</b>敌方战力</div>
+</div>
+<div id="combatLog" class="event" style="margin-top:8px">附近没有敌意目标。</div>
+<div class="eq">
+ <button onclick="v14Battle('斩击')">⚔️ 斩击</button>
+ <button onclick="v14Battle('法术')">🔥 法术</button>
+ <button onclick="v14Battle('防御')">🛡️ 防御</button>
+ <button onclick="v14Battle('逃遁')">💨 逃遁</button>
+</div>
+</div>
+
+<div class="card mobileSection">
+<h2>🎒 装备</h2>
+<div class="eq">
+ <div class="eqslot">主武器<br><b>凡器·长剑</b><br>攻击 +3</div>
+ <div class="eqslot">护身<br><b>粗布护符</b><br>防御 +1</div>
+ <div class="eqslot">功法<br><b>基础吐纳术</b><br>修炼效率 +5%</div>
+ <div class="eqslot">法宝<br><b>空置</b><br>等待机缘</div>
+</div>
+</div>
+
+<div class="card mobileSection">
+<h2>📜 任务</h2>
+<div class="quest">🔰 <b>宗门杂务</b><br>前往灵兽园完成一次巡查。<br>奖励：修为经验 +20、灵石 +8</div>
+<button onclick="v14Quest()">接受并执行</button>
+<div id="questLog" class="event" style="margin-top:7px">尚未执行任务。</div>
+</div>
+
+<div class="card mobileSection">
+<h2>💾 存档</h2>
+<button onclick="v14Save()">💾 保存仙途</button>
+<button onclick="v14Load()">📂 读取仙途</button>
+<div id="saveLog" class="event" style="margin-top:7px">本地存档：未检查。</div>
+</div>
+
+<script>
+window.V14=window.V14||{hp:100,qi:60,exp:0,level:1,stone:10,enemy:42};
+function v14Refresh(){
+ const s=V14;
+ document.getElementById('hp').textContent=s.hp+'/100';
+ document.getElementById('qi').textContent=s.qi+'/60';
+ document.getElementById('enemy').textContent=s.enemy;
+}
+function v14Battle(type){
+ const s=V14,log=document.getElementById('combatLog');
+ if(type==='逃遁'){log.innerHTML='💨 你施展身法脱离战场。<span class="gold">战斗结束。</span>';return}
+ if(s.qi<=0){log.innerHTML='🌫️ 真元枯竭，无法施法。';return}
+ let chance=type==='斩击'?.58:type==='法术'?.68:.82;
+ if(type==='防御'){s.qi-=3;if(Math.random()<chance){s.hp=Math.min(100,s.hp+8);log.innerHTML='🛡️ 你稳守门户，成功化解攻势并恢复少许气血。'}else{s.hp-=8;log.innerHTML='💥 防御出现破绽，受到伤害。'}v14Refresh();return}
+ s.qi-=type==='法术'?10:5;
+ if(Math.random()<chance){
+  s.exp+=type==='法术'?22:15;s.enemy=Math.max(0,s.enemy-12);
+  log.innerHTML='⚡ '+type+'命中！敌方战力下降。<span class="gold">修为经验增加。</span>';
+  if(s.enemy===0){s.stone+=12;s.enemy=42;log.innerHTML+=' <br>🏆 敌人败退，你获得灵石 ×12。'}
+ }else{s.hp-=12;log.innerHTML='🌫️ 你的攻击被对方避开，反受震荡。'}
+ if(s.hp<=0){s.hp=30;s.qi=20;log.innerHTML+=' <br>🩸 你重伤退回安全地带，天道留你一线生机。'}
+ v14Refresh();
+}
+function v14Quest(){
+ V14.exp+=20;V14.stone+=8;
+ document.getElementById('questLog').innerHTML='🐉 你完成灵兽园巡查，发现一头灵兽正在偷偷啃食灵草。<br><span class="gold">奖励：修为经验 +20、灵石 +8。</span>';
+ if(window.CoreGame){CoreGame.xp+=20;CoreGame.stone+=8;coreRefresh();}
+}
+function v14Save(){
+ localStorage.setItem('ref_xian_v14',JSON.stringify({v14:V14,core:window.CoreGame||null,v11:window.V11||null,v12:window.V12||null,v13:window.V13||null}));
+ document.getElementById('saveLog').innerHTML='💾 <b>道果已保存</b> · 本机浏览器存档成功。';
+}
+function v14Load(){
+ const raw=localStorage.getItem('ref_xian_v14');
+ if(!raw){document.getElementById('saveLog').innerHTML='📭 暂无本地存档。';return}
+ const d=JSON.parse(raw);
+ if(d.v14)Object.assign(V14,d.v14);
+ if(d.core&&window.CoreGame)Object.assign(CoreGame,d.core);
+ if(d.v11&&window.V11)Object.assign(V11,d.v11);
+ if(d.v12&&window.V12)Object.assign(V12,d.v12);
+ if(d.v13&&window.V13)Object.assign(V13,d.v13);
+ v14Refresh();if(window.coreRefresh)coreRefresh();if(window.v11Refresh)v11Refresh();if(window.v13Draw)v13Draw();
+ document.getElementById('saveLog').innerHTML='📂 <b>道果恢复成功</b> · 仙途状态已载入。';
+}
+v14Refresh();
+</script>
+
+<style>
+.v15grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.pill{display:inline-block;padding:4px 7px;border:1px solid #5b4b2e;border-radius:99px;color:#d9bf7b;font-size:10px;margin:2px}
+.roulette{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.choice{padding:10px;text-align:left;border:1px solid #4c402b;background:#10151b;border-radius:8px;color:#ddd}
+.choice:active{transform:scale(.98)}
+.log15{line-height:1.7;font-size:11px}
+</style>
+
+<div class="card mobileSection">
+<h2>🌌 V15 · 天命开局</h2>
+<div class="v15grid">
+ <button class="choice" onclick="v15Start('天生道体')">① 🌟 天生道体<br><small>圣体之路</small></button>
+ <button class="choice" onclick="v15Start('坊市学徒')">② 💰 坊市学徒<br><small>财可通神</small></button>
+ <button class="choice" onclick="v15Start('遗孤散修')">③ 🗡️ 遗孤散修<br><small>逆境求生</small></button>
+ <button class="choice" onclick="v15Start('转世大能')">④ 🔄 转世大能<br><small>再证大道</small></button>
+ <button class="choice" onclick="v15Start('宗门杂役')">⑤ 🏯 宗门杂役<br><small>宗门逆袭</small></button>
+ <button class="choice" onclick="v15Start('大器晚成')">⑥ 🔥 大器晚成<br><small>我命由我</small></button>
+</div>
+<div id="v15Origin" class="event" style="margin-top:8px">尚未选择天命。</div>
+</div>
+
+<div class="card mobileSection">
+<h2>🧭 V15 · 月令决策罗盘</h2>
+<div class="roulette">
+ <button class="choice" onclick="v15Act('修炼')">① 🧘 闭关修炼</button>
+ <button class="choice" onclick="v15Act('探索')">② 🗺️ 探索秘境</button>
+ <button class="choice" onclick="v15Act('坊市')">③ 💎 前往坊市</button>
+ <button class="choice" onclick="v15Act('宗门')">④ 🏯 宗门事务</button>
+ <button class="choice" onclick="v15Act('NPC')">⑤ 👥 拜访道友</button>
+ <button class="choice" onclick="v15Act('历练')">⑥ ⚔️ 外出历练</button>
+</div>
+<div id="v15Log" class="event log15" style="margin-top:8px">选择一个行动，天道将推进一个月。</div>
+</div>
+
+<div class="card mobileSection">
+<h2>⚡ 突破 · 天劫</h2>
+<div class="pill" id="v15Realm">凡人境·炼体期 Lv.1</div>
+<div class="pill" id="v15Xp">修为 0 / 50</div>
+<button onclick="v15Break()">🌩️ 尝试突破</button>
+<div id="v15BreakLog" class="event" style="margin-top:7px">达到瓶颈后即可尝试突破。</div>
+</div>
+
+<script>
+window.V15=window.V15||{origin:'未定',realm:1,xp:0,month:1,year:1};
+const V15ORIGINS={
+'天生道体':['🌟 圣体之路','初始：炼体期、恩师一人、灵石10','圣体封印正在沉睡。'],
+'坊市学徒':['💰 财可通神','初始：炼体期、灵石50、商贩人脉','你知道灵石可以买到很多东西。'],
+'遗孤散修':['🗡️ 逆境求生','初始：炼气初期、残破洞府、灵石15','没有靠山，那便成为自己的靠山。'],
+'转世大能':['🔄 再证大道','初始：炼体期、前世记忆碎片','某段陌生记忆在识海深处苏醒。'],
+'宗门杂役':['🏯 宗门逆袭','初始：炼气初期、宗门身份','你从最不起眼的杂役房开始。'],
+'大器晚成':['🔥 我命由我','初始：炼体期、残卷功法、灵石3','所有人都说你资质平庸。']
+};
+function v15Start(o){
+ V15.origin=o;V15.realm=o==='遗孤散修'||o==='宗门杂役'?11:1;V15.xp=0;V15.month=1;V15.year=1;
+ const x=V15ORIGINS[o];
+ document.getElementById('v15Origin').innerHTML='<b>'+x[0]+'</b><br>'+x[1]+'<br>'+x[2]+'<br><span class="gold">天命已绑定。</span>';
+ v15Refresh();
+}
+function v15Act(a){
+ const gain={修炼:24,探索:18,坊市:10,宗门:16,NPC:12,历练:28}[a]||10;
+ V15.xp+=gain;V15.month++;
+ if(V15.month>12){V15.month=1;V15.year++}
+ let text={
+ 修炼:'🧘 灵气在经脉中缓缓流转，根基有所增长。',
+ 探索:'🗺️ 你在荒野发现一处残缺禁制，暂时记下位置。',
+ 坊市:'💎 你打听到本月聚气丹价格下降了一成。',
+ 宗门:'🏯 执行宗门事务后，执事对你的评价略有提升。',
+ NPC:'👥 与一位修士论道半日，道心受到触动。',
+ 历练:'⚔️ 你猎杀低阶妖兽，带回一些灵材。'
+ }[a];
+ document.getElementById('v15Log').innerHTML=text+'<br><span class="gold">本月获得修为经验 +'+gain+'。天玄历第 '+V15.year+' 年 · '+V15.month+' 月。</span>';
+ v15Refresh();
+}
+function v15Break(){
+ const next=V15.realm+1;
+ const threshold=next<=10?50:next<=20?150:next<=40?350:650;
+ if(V15.xp<threshold){document.getElementById('v15BreakLog').innerHTML='🌫️ 修为尚未圆满。还需 <b>'+Math.max(0,threshold-V15.xp)+'</b> 点修为。';return}
+ let chance=V15.realm===10||V15.realm===20||V15.realm===40||V15.realm===60||V15.realm===80||V15.realm===95?.65:.9;
+ if(Math.random()<chance){
+  V15.realm++;V15.xp=0;
+  document.getElementById('v15BreakLog').innerHTML='⚡ <b>突破成功！</b> 天雷散去，你感受到新的天地。<br><span class="gold">境界提升至 Lv.'+V15.realm+'。</span>';
+ }else{
+  V15.xp=Math.floor(V15.xp*.55);
+  document.getElementById('v15BreakLog').innerHTML='🌩️ <b>渡劫失败。</b> 经脉受损，修为倒退。<br>道心未灭，仍有再战之机。';
+ }
+ v15Refresh();
+}
+function v15Refresh(){
+ const r=V15.realm;
+ const name=r<=10?'凡人境·炼体期':r<=20?'炼气期':r<=40?'筑基期':r<=60?'金丹期':r<=80?'元婴期':r<=95?'化神期':'渡劫/大乘';
+ document.getElementById('v15Realm').textContent=name+' Lv.'+r;
+ const threshold=r<=10?50:r<=20?150:r<=40?350:r<=60?650:1000;
+ document.getElementById('v15Xp').textContent='修为 '+V15.xp+' / '+threshold;
+}
+v15Refresh();
+</script>
+
+<style>
+.map16{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.region16{padding:12px;border:1px solid #4b402c;background:linear-gradient(145deg,#11161c,#0b0f13);border-radius:9px;text-align:left}
+.region16 b{color:#e0c37b;font-size:13px}.region16 small{display:block;color:#9da3a9;margin-top:3px;line-height:1.5}
+.loc16{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.loc16 button{font-size:10px;padding:7px}
+</style>
+<div class="card mobileSection">
+<h2>🗺️ V16 · 天玄灵图</h2>
+<div class="map16">
+ <button class="region16" onclick="v16Travel('中州圣城')">🏯 <b>中州圣城</b><small>宗门林立 · 信息密集 · 竞争激烈</small></button>
+ <button class="region16" onclick="v16Travel('东荒妖域')">🐉 <b>东荒妖域</b><small>妖兽密集 · 炼体传承 · 古洞府</small></button>
+ <button class="region16" onclick="v16Travel('南明离火域')">🔥 <b>南明离火域</b><small>炼器圣地 · 黑市 · 火脉</small></button>
+ <button class="region16" onclick="v16Travel('西极玄冰域')">❄️ <b>西极玄冰域</b><small>剑修圣地 · 阵法 · 冰原</small></button>
+ <button class="region16" onclick="v16Travel('北冥瀚海')">🌊 <b>北冥瀚海</b><small>坊市密布 · 商路 · 海外仙岛</small></button>
+ <button class="region16" onclick="v16Travel('岭南百越')">🦂 <b>岭南百越</b><small>奇虫异兽 · 毒功 · 驭兽</small></button>
+ <button class="region16" onclick="v16Travel('海外仙岛')">🌴 <b>海外仙岛</b><small>散修联盟 · 上古遗府 · 灵岛</small></button>
+</div>
+<div id="v16MapLog" class="event" style="margin-top:8px">选择一个修真域开始探索。</div>
+</div>
+
+<div class="card mobileSection">
+<h2>📍 当前区域</h2>
+<div id="v16Locations" class="loc16"></div>
+<div id="v16Rumor" class="event" style="margin-top:8px">暂无当地传闻。</div>
+</div>
+
+<script>
+window.V16=window.V16||{region:'中州圣城',location:'太虚宗外门',travel:0,rumor:0};
+const V16DATA={
+'中州圣城':['太虚宗外门','天玄坊市','落星山','古战场'],
+'东荒妖域':['万妖森林','苍梧遗址','黑风峡','妖皇古道'],
+'南明离火域':['离火城','铸剑山庄','地火宫','赤焰矿脉'],
+'西极玄冰域':['玄冰城','天剑宗','寒渊谷','雪原秘境'],
+'北冥瀚海':['瀚海城','万宝楼','无尽海','蓬莱旧岛'],
+'岭南百越':['百越城','万虫谷','毒龙潭','驭兽宗'],
+'海外仙岛':['散修盟岛','青云岛','蓬莱仙岛','归墟遗迹']
+};
+const V16RUMORS=[
+'🌙 有修士声称昨夜看见天外流星坠入荒野。',
+'📜 某处遗迹的禁制似乎正在逐渐减弱。',
+'💎 本月灵材行情出现异常波动，商贩们议论纷纷。',
+'⚔️ 两名陌生修士在暗中追踪一张残缺地图。',
+'🐉 附近妖兽似乎正在向某个方向迁徙。'
+];
+function v16Travel(r){
+ V16.region=r;V16.location=V16DATA[r][0];V16.travel++;
+ document.getElementById('v16MapLog').innerHTML='🛣️ 你踏上跨域灵路，经过一段时间的跋涉抵达 <b>'+r+'</b>。<br><span class="gold">旅途次数：'+V16.travel+' · 世界状态已更新。</span>';
+ v16Draw();
+}
+function v16Go(l){
+ V16.location=l;V16.rumor++;
+ const idx=Math.floor(Math.random()*V16RUMORS.length);
+ document.getElementById('v16Rumor').innerHTML='📍 你来到 <b>'+l+'</b>。<br>'+V16RUMORS[idx]+'<br><span class="gold">你决定暂时记下这条情报。</span>';
+ if(window.V15){V15.xp+=8;v15Refresh();}
+}
+function v16Draw(){
+ const arr=V16DATA[V16.region]||[];
+ document.getElementById('v16Locations').innerHTML=arr.map(x=>'<button onclick="v16Go(\\''+x+'\\')">📍 '+x+'</button>').join('');
+ document.getElementById('v16Rumor').innerHTML='🧭 当前：<b>'+V16.region+'</b> · '+V16.location+'<br>选择地点探索街坊灵图。';
+}
+v16Draw();
+</script>
+
+<style>
+.e17{padding:10px;border:1px solid #4b402c;background:#0d1217;border-radius:8px;margin:6px 0;font-size:11px;line-height:1.65}
+.e17 b{color:#dfc37e}.loot17{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+</style>
+<div class="card mobileSection">
+<h2>🌌 V17 · 秘境探索</h2>
+<div class="e17">当前秘境：<b id="v17Realm">未知</b><br>危险度：<span id="v17Danger">—</span>　探索度：<span id="v17Progress">0%</span></div>
+<div class="loot17">
+<button onclick="v17Explore()">🗺️ 深入探索</button>
+<button onclick="v17Search()">🔎 搜索遗迹</button>
+<button onclick="v17Fight()">⚔️ 妖兽遭遇</button>
+<button onclick="v17Leave()">🚪 撤出秘境</button>
+</div>
+<div id="v17Log" class="event" style="margin-top:8px">选择行动，秘境会自行演化。</div>
+</div>
+
+<div class="card mobileSection">
+<h2>🎲 V17 · 世界随机事件</h2>
+<div class="e17" id="v17Event">等待天机变化……</div>
+<button onclick="v17Event()">🔮 推演本月天机</button>
+</div>
+
+<script>
+window.V17=window.V17||{realm:'落星秘境',danger:2,progress:0,loot:0};
+const V17_EVENTS=[
+'🌠 天外流火划过天际，远处疑似有异宝出世。',
+'🐺 妖兽群开始迁徙，附近灵材价格上涨。',
+'🏯 一支宗门队伍进入秘境，似乎在寻找同一件东西。',
+'🩸 某位受伤修士向你求救，也可能是陷阱。',
+'📜 残碑显现古老文字，与你的功法产生微弱共鸣。',
+'🌫️ 秘境灵雾突然浓郁，神识范围受到压制。'
+];
+function v17Explore(){
+ V17.progress=Math.min(100,V17.progress+12+Math.floor(Math.random()*14));
+ let gain=10+Math.floor(Math.random()*20);
+ V17.loot+=gain;
+ document.getElementById('v17Log').innerHTML='🧭 你沿着灵脉深入秘境，避开一处危险裂谷。<br><span class="gold">获得修为经验 +'+gain+'，探索度 '+V17.progress+'%。</span>';
+ if(window.V15){V15.xp+=gain;v15Refresh();}
+ v17Draw();
+}
+function v17Search(){
+ const finds=['一枚残缺玉简','三株灵草','下品灵石 ×6','古旧地图残片','妖兽内丹'];
+ const f=finds[Math.floor(Math.random()*finds.length)];
+ V17.progress=Math.min(100,V17.progress+8);
+ document.getElementById('v17Log').innerHTML='🔎 你在碎石下发现：<b>'+f+'</b>。<br><span class="gold">探索度 +8%。</span>';
+ v17Draw();
+}
+function v17Fight(){
+ const win=Math.random()<.68;
+ if(win){
+  V17.progress=Math.min(100,V17.progress+10);V17.loot+=15;
+  document.getElementById('v17Log').innerHTML='⚔️ 一头妖兽扑来！你抓住破绽将其击退。<br><span class="gold">获得妖兽材料，修为经验 +15。</span>';
+  if(window.V15){V15.xp+=15;v15Refresh();}
+ }else{
+  document.getElementById('v17Log').innerHTML='💥 妖兽凶性大作，你受伤后被迫退避。<br><span class="gold">秘境探索度不变。</span>';
+ }
+}
+function v17Leave(){
+ document.getElementById('v17Log').innerHTML='🚪 你收起灵物，离开秘境。<br>这片遗迹仍有许多秘密等待后来者。';
+ V17.progress=0;v17Draw();
+}
+function v17Event(){
+ const e=V17_EVENTS[Math.floor(Math.random()*V17_EVENTS.length)];
+ document.getElementById('v17Event').innerHTML=e+'<br><span class="gold">世界不会等待你，事件可能在下个月继续发展。</span>';
+}
+function v17Draw(){
+ document.getElementById('v17Realm').textContent=V17.realm;
+ document.getElementById('v17Danger').textContent=['低','中','高','极高'][V17.danger-1]||'未知';
+ document.getElementById('v17Progress').textContent=V17.progress+'%';
+}
+v17Draw();
+</script>
+
+<style>
+.c18{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.c18 button{padding:10px}
+.bar18{height:9px;background:#1a1f25;border-radius:8px;overflow:hidden;margin-top:4px}
+.bar18 i{display:block;height:100%;width:50%;background:#b04a4a}
+.bar18.q i{background:#4c78a8}
+.combat18{padding:10px;border:1px solid #51432b;border-radius:9px;background:#0b1015}
+</style>
+<div class="card mobileSection">
+<h2>⚔️ V18 · 生死斗法</h2>
+<div class="combat18">
+<b id="v18Enemy">荒原妖狼 · Lv.12</b>
+<div>敌方气血 <span id="v18EHP">120/120</span></div><div class="bar18"><i id="v18EHPI"></i></div>
+<div style="margin-top:6px">敌方真元 <span id="v18EQI">50/50</span></div><div class="bar18 q"><i id="v18EQII"></i></div>
+<hr>
+<div>我方气血 <span id="v18PHP">100/100</span></div><div class="bar18"><i id="v18PHPI"></i></div>
+<div>我方真元 <span id="v18PQI">60/60</span></div><div class="bar18 q"><i id="v18PQII"></i></div>
+</div>
+<div class="c18" style="margin-top:8px">
+<button onclick="v18Act('普攻')">⚔️ 普通攻击</button>
+<button onclick="v18Act('法术')">🔥 灵术</button>
+<button onclick="v18Act('蓄力')">🌟 蓄势一击</button>
+<button onclick="v18Act('防御')">🛡️ 防御</button>
+<button onclick="v18Act('药')">💊 服用丹药</button>
+<button onclick="v18Run()">💨 逃遁</button>
+</div>
+<div id="v18Log" class="event" style="margin-top:8px">战斗尚未开始。</div>
+</div>
+<div class="card mobileSection">
+<h2>📊 战斗信息</h2>
+<div id="v18Info" class="event">灵根：未知　｜　环境：荒原　｜　战意：平静</div>
+<button onclick="v18Start()">🔔 遭遇敌人，开始斗法</button>
+</div>
+<script>
+window.V18=window.V18||{ehp:120,eqi:50,php:100,pqi:60,on:false,charge:false,turn:0};
+function v18Start(){V18={ehp:120,eqi:50,php:100,pqi:60,on:true,charge:false,turn:0};document.getElementById('v18Log').innerHTML='⚔️ 妖狼低吼着逼近，战斗开始！';v18Draw();}
+function v18Act(a){
+ if(!V18.on){v18Start();return}
+ let dmg=0,cost=0,msg='';
+ if(a==='普攻'){dmg=18+Math.floor(Math.random()*10);msg='⚔️ 你挥剑斩出。'}
+ if(a==='法术'){if(V18.pqi<12){msg='🌫️ 真元不足。'}else{cost=12;dmg=30+Math.floor(Math.random()*14);msg='🔥 灵术命中妖狼！'}}
+ if(a==='蓄力'){V18.charge=true;V18.pqi=Math.max(0,V18.pqi-4);msg='🌟 你压低身形，灵力在剑锋汇聚。'}
+ if(a==='防御'){V18.pqi=Math.min(60,V18.pqi+5);msg='🛡️ 你稳守门户，本回合承伤降低。'}
+ if(a==='药'){V18.php=Math.min(100,V18.php+28);msg='💊 丹药入腹，伤势暂时稳定。'}
+ V18.pqi-=cost;
+ if(V18.charge&&a!=='蓄力'){dmg*=2;V18.charge=false;msg+=' 🌟 蓄势爆发！'}
+ if(dmg){let crit=Math.random()<.12; if(crit)dmg=Math.floor(dmg*1.6);V18.ehp=Math.max(0,V18.ehp-dmg);msg+=' 造成 '+dmg+' 点伤害'+(crit?'，暴击！':'。')}
+ if(V18.ehp<=0){V18.on=false;msg+=' 🏆 妖狼倒下，获得妖兽材料与修为经验。';if(window.V15){V15.xp+=25;v15Refresh();}document.getElementById('v18Log').innerHTML=msg;v18Draw();return}
+ let edmg=8+Math.floor(Math.random()*10);
+ if(a==='防御')edmg=Math.floor(edmg*.35);
+ if(a==='药')edmg+=3;
+ V18.php=Math.max(0,V18.php-edmg);
+ msg+=' 🐺 妖狼反击，造成 '+edmg+' 点伤害。';
+ if(V18.php<=0){V18.on=false;V18.php=30;msg+=' 🩸 你重伤倒地，被迫撤离。';}
+ V18.turn++;document.getElementById('v18Log').innerHTML=msg;v18Draw();
+}
+function v18Run(){if(!V18.on){return}V18.on=false;document.getElementById('v18Log').innerHTML='💨 你施展遁术离开战场。';v18Draw();}
+function v18Draw(){
+ const s=V18;
+ document.getElementById('v18EHP').textContent=s.ehp+'/120';document.getElementById('v18EQI').textContent=s.eqi+'/50';
+ document.getElementById('v18PHP').textContent=s.php+'/100';document.getElementById('v18PQI').textContent=s.pqi+'/60';
+ document.getElementById('v18EHPI').style.width=(s.ehp/120*100)+'%';document.getElementById('v18EQII').style.width=(s.eqi/50*100)+'%';
+ document.getElementById('v18PHPI').style.width=(s.php/100*100)+'%';document.getElementById('v18PQII').style.width=(s.pqi/60*100)+'%';
+}
+v18Draw();
+</script>
+</body>
+</html>
